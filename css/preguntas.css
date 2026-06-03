@@ -1,0 +1,46 @@
+.divpreguntas{
+    padding: 50px;
+    /* border: solid 1px; */
+    margin-top: 50px;
+    margin-bottom: 50px;
+}
+
+.espaciocard{
+    margin-bottom: 10px;
+}
+a{
+    color: #68478D;
+    /* text-decoration: underline; */
+}
+
+a:hover{
+    color: #68478D;
+    /* text-decoration: underline; */
+}
+a:focus{
+    color: #68478D;
+    /* text-decoration: underline; */
+}
+.btn-link {
+    color: black;
+    text-decoration: none;
+}
+
+.btn-link:hover {
+    color: black;
+    text-decoration: none;
+}
+.btn-link:active {
+    /* color: black; */
+    text-decoration: none;
+}
+
+.btn-link:focus {
+    /* color: red; */
+    text-decoration: none;
+    /* text-decoration: none; */
+}
+
+.olaswan {
+    padding-left: 20px;
+}

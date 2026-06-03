@@ -1,0 +1,44 @@
+.ofertafondo {
+	background-color: #ffffff00;
+     /* margin-top: 25px; */
+    /* padding: 20px;  */
+
+    margin-top: 15px;
+    margin-bottom: 15px;
+    /* border: 1px solid #c4c4c2; */
+
+    
+
+}
+
+
+
+.vermas h5 a {
+	font-size: 18px;
+    color: #FFFFFF;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    padding: 12px 0 10px;
+    background: var(--main-color);
+    display: block;
+    border-radius: 5px 5px 0 0;
+}
+
+.vermas h5 {
+	
+    width: 100%;
+    padding: 0 20px;
+    bottom: 20px;
+    text-align: center;
+}
+
+
+
+.marcasfondo {
+    /* padding: 20px; */
+    /* padding-bottom: 25px; */
+    /* padding: 10px; */
+    padding-bottom: 15px;
+    border: 1px solid #c4c4c2;
+}

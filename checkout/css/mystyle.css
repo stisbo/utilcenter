@@ -1,0 +1,22 @@
+.mensajepago{
+    font-weight: bold;
+    font-size: 17px;
+    font-family: Motiva-Medium,Motiva,Helvetica,Arial,sans-serif;
+    color: #d12242;
+}
+
+.blinking {
+    animation: mymove 0.5s infinite alternate;
+}
+
+@keyframes mymove {
+    from {opacity:0;}
+    to {opacity: 1;}
+}
+
+.row_personal {
+    display: -ms-flexbox;
+    display: flex;
+    -ms-flex-wrap: wrap;
+    flex-wrap: wrap;
+}

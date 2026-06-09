@@ -42,3 +42,254 @@
     padding-bottom: 15px;
     border: 1px solid #c4c4c2;
 }
+
+
+/* =========================================
+   SECCIÓN DE OFERTAS: panel lateral + carrusel
+   ========================================= */
+.ofertas-section {
+    border: 1px solid #e0e0e0;
+    background-color: #ffffff;
+    margin-bottom: 30px;
+    overflow: hidden;
+}
+
+/* --- Columna lateral izquierda --- */
+.ofertas-lateral {
+    background-color: #ffffff;
+    border-right: 1px solid #e0e0e0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 280px;
+    padding: 20px;
+}
+
+.ofertas-lateral-inner {
+    text-align: center;
+}
+
+.ofertas-titulo {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #111111;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    letter-spacing: 1px;
+}
+
+.ofertas-btn-vermas {
+    display: inline-block;
+    background-color: var(--main-color);
+    color: #fff !important;
+    border: 2px solid var(--main-color);
+    font-size: 1rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding: 10px 28px;
+    border-radius: 4px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.ofertas-btn-vermas:hover {
+    background-color: var(--main-color);
+    color: #c9c9c9 !important;
+    text-decoration: none;
+}
+
+/* --- Columna carrusel derecha --- */
+.ofertas-carrusel-col {
+    padding: 20px 10px;
+    position: relative;
+}
+
+/* --- Items del carrusel --- */
+.oferta-item {
+    background-color: #f5f5f5;
+    border-radius: 6px;
+    overflow: hidden;
+    transition: box-shadow 0.2s ease;
+    margin: 5px;
+}
+
+.oferta-item:hover {
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+/* Cuadrado perfecto con aspect-ratio */
+.oferta-item__img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    background-color: #e0e0e0;
+    overflow: hidden;
+}
+
+.oferta-item__img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.oferta-item__info {
+    padding: 10px;
+    text-align: center;
+    background-color: #ffffff;
+}
+
+.oferta-item__nombre {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #111;
+    text-transform: uppercase;
+    margin: 0 0 4px;
+    line-height: 1.3;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    min-height: 3.9em;
+}
+
+.oferta-item__precio {
+    font-size: 0.85rem;
+    color: var(--main-color);
+    font-weight: 700;
+    margin: 0;
+}
+
+/* --- Flechas de navegación del carrusel --- */
+.ofertas-productos-slider.owl-carousel .owl-nav .owl-prev,
+.ofertas-productos-slider.owl-carousel .owl-nav .owl-next {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background-color: rgba(180,180,180,0.85) !important;
+    color: #ffffff !important;
+    border-radius: 50%;
+    width: 36px;
+    height: 36px;
+    line-height: 36px;
+    text-align: center;
+    font-size: 1.2rem;
+    z-index: 10;
+}
+
+.ofertas-productos-slider.owl-carousel .owl-nav .owl-prev {
+    left: -8px;
+}
+
+.ofertas-productos-slider.owl-carousel .owl-nav .owl-next {
+    right: -8px;
+}
+
+.ofertas-productos-slider.owl-carousel .owl-nav .owl-prev:hover,
+.ofertas-productos-slider.owl-carousel .owl-nav .owl-next:hover {
+    background-color: var(--main-color) !important;
+}
+
+/* --- Mobile: lateral arriba, carrusel abajo --- */
+@media (max-width: 575px) {
+    .ofertas-lateral {
+        border-right: none;
+        border-bottom: 1px solid #e0e0e0;
+        min-height: auto;
+        padding: 16px;
+        /* Forzar que aparezca primero (order por defecto es 0) */
+        order: -1;
+    }
+
+    .ofertas-lateral-inner {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
+        gap: 16px;
+    }
+
+    .ofertas-titulo {
+        font-size: 1.4rem;
+        margin-bottom: 0;
+    }
+
+    .ofertas-btn-vermas {
+        padding: 8px 18px;
+        font-size: 0.85rem;
+        white-space: nowrap;
+    }
+
+    .ofertas-carrusel-col {
+        padding: 12px 8px;
+    }
+}
+
+/* =========================================
+   SECCIÓN DE MARCAS: carrusel + panel lateral derecho
+   ========================================= */
+
+/* Panel lateral derecho: quita borde izquierdo, pone borde derecho */
+.ofertas-lateral--right {
+    border-right: none;
+    border-left: 1px solid #e0e0e0;
+}
+
+/* --- Items de marca (más pequeños que productos) --- */
+.marca-item {
+    background-color: #f5f5f5;
+    border-radius: 6px;
+    overflow: hidden;
+    transition: box-shadow 0.2s ease;
+    margin: 5px;
+}
+
+.marca-item:hover {
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+.marca-item__img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    background-color: #ffffff;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px;
+}
+
+.marca-item__img img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+}
+
+.marca-item__info {
+    padding: 6px 8px;
+    text-align: center;
+    background-color: #ffffff;
+}
+
+.marca-item__nombre {
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: #111;
+    text-transform: uppercase;
+    margin: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Mobile: panel lateral de marcas va abajo (igual que ofertas) */
+@media (max-width: 575px) {
+    .ofertas-lateral--right {
+        border-left: none;
+        border-top: 1px solid #e0e0e0;
+        border-bottom: none;
+    }
+}

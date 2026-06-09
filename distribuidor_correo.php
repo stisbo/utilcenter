@@ -39,8 +39,8 @@ try {
     $mail->Port       = 2525;
 
     //Recipients
-    $mail->setFrom($row4[0]->emailRemitente, 'Aswan');
-    // $mail->setFrom('notificacion@superaswan.com', 'Aswan');
+    $mail->setFrom($row4[0]->emailRemitente, 'Utilcenter');
+    // $mail->setFrom('notificacion@superaswan.com', 'utilcenter');
     $mail->addAddress('info@superaswan.com', '');     //Add a recipient
 
     //Content

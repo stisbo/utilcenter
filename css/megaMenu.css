@@ -1,4 +1,12 @@
-/* @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@200;300;400;500;600;700&display=swap'); */
+/* ============================================================
+   megaMenu.css — Util Center
+   ============================================================ */
+
+:root {
+  --main-color: #d32f2f; /* Rojo de la marca */
+  --text-dark: #2d3748;
+  --text-light: #f2f2f2;
+}
 
 * {
   margin: 0;
@@ -7,244 +15,359 @@
   font-family: 'Merriweather', sans-serif;
 }
 
-nav {
-  position: fixed;
-  z-index: 99;
+/* Contenedor principal fixed en el tope */
+.containerAswan {
+  position: fixed !important;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1030;
+  background-color: var(--main-color);
+  margin-bottom: 0 !important;
+  padding-bottom: 0 !important;
+}
+
+/* ============================================================
+   NAVBAR PRINCIPAL (navAswan)
+   ============================================================ */
+nav.navAswan {
+  position: relative;
+  z-index: 100;
   width: 100%;
   background-color: var(--main-color);
 }
 
-nav .wrapper {
+.nav-aswan-layout {
+  display: flex !important;
+  align-items: center;
+  padding: 0 1.5rem;
+  gap: 0.75rem;
+  min-height: 62px;
+  flex-wrap: nowrap;
+}
+
+.nav-logo-area {
+  flex-shrink: 0;
+}
+
+/* Botón ≡ Categorías en Navbar (Desktop) */
+.btn-categorias {
+  flex-shrink: 0;
+  display: flex !important;
+  align-items: center;
+  gap: 6px;
+  color: #fff !important;
+  /* background: rgba(255, 255, 255, 0.15); */
+  /* border: 1px solid rgba(255, 255, 255, 0.35); */
+  border-radius: 5px;
+  padding: 7px 14px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.btn-categorias:hover,
+.btn-categorias.activo {
+  background: rgba(255, 255, 255, 0.15);
+  border-color: rgba(255, 255, 255, 0.2);
+  color: #fff !important;
+}
+
+/* Barra de búsqueda */
+.nav-search-form {
+  flex: 1 1 auto;
+  display: flex !important;
+  max-width: 680px;
+}
+
+.nav-search-form .search-input {
+  flex: 1;
+  border-radius: 4px 0 0 4px;
+  border: none;
+  font-size: 14px;
+  padding: 6px 12px;
+  height: 38px;
+}
+
+.nav-search-form .custom-btn {
+  border-radius: 0 4px 4px 0;
+  background-color: #f8f9fa;
+  border: none;
+  color: #495057;
+  height: 38px;
+}
+
+/* Zona derecha */
+.nav-right-area {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.nav-login-text {
+  color: #f2f2f2 !important;
+  white-space: nowrap;
+  font-size: 14px;
+}
+
+.nav-user-icon {
+  padding: 6px;
+  color: #f2f2f2 !important;
+}
+
+.nav-cart-link {
   position: relative;
-  max-width: 1300px;
-  padding: 0px 30px;
-  height: 40px;
-  line-height: 40px;
-  margin: auto;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: #f2f2f2 !important;
+  text-decoration: none;
+  padding: 6px 10px;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+
+.mis-compras-text {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.cart-count {
+  position: absolute;
+  top: -5px;
+  right: -4px;
+  background: #ffffff;
+  color: #111111;
+  border-radius: 50%;
+  min-width: 19px;
+  height: 19px;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
   display: flex;
   align-items: center;
   justify-content: center;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+  pointer-events: none;
 }
 
-.wrapper .nav-links {
-  display: inline-flex;
+/* Ocultar botones de móvil en desktop */
+.menu-btn-mobile {
+  display: none !important;
 }
 
-.nav-links li {
-  list-style: none;
-}
+/* ============================================================
+   ESTILOS DE ESCRITORIO (Desktop > 980px)
+   ============================================================ */
+@media screen and (min-width: 981px) {
 
-.nav-links li a {
-  color: #f2f2f2;
-  text-decoration: none;
-  font-size: 14px;
-  font-weight: 500;
-  padding: 9px 15px;
-  border-radius: 5px;
-  transition: all 0.3s ease;
-  /* text-transform: lowercase; */
-}
-
-.nav-links li a:hover {
-  background: rgba(255, 255, 255, 0.1);
-}
-
-.nav-links .mobile-item {
-  display: none;
-}
-
-.nav-links .drop-menu {
-  position: absolute;
-  background: #242526;
-  width: 180px;
-  line-height: 45px;
-  top: 85px;
-  opacity: 0;
-  visibility: hidden;
-  box-shadow: 0 6px 10px rgba(0, 0, 0, 0.15);
-}
-
-/* DESHABILITADO: Ahora funciona con click, no con hover */
-/* .nav-links li:hover .drop-menu,
-.nav-links li:hover .mega-box {
-  transition: all 0.3s ease;
-  top: 40px;
-  opacity: 1;
-  visibility: visible;
-} */
-
-.drop-menu li a {
-  width: 100%;
-  display: block;
-  padding: 0 0 0 13px;
-  font-weight: 400;
-  border-radius: 0px;
-}
-
-.mega-box {
-  position: absolute;
-  left: 0;
-  width: 100%;
-  /* height: calc(100vh - 140px); */
-  /* overflow-y: scroll; */
-  padding: 0 30px;
-  top: 85px;
-  opacity: 0;
-  visibility: hidden;
-}
-
-/* Estilos para scroll de contenedor mega-box */
-.mega-box::-webkit-scrollbar {
-  -webkit-appearance: none;
-}
-
-.mega-box .content {
-  background: var(--main-color);
-  padding: 25px 35px;
-  display: flex;
-  width: 100%;
-  justify-content: space-between;
-  align-items: flex-start;
-  box-shadow: 0 6px 10px rgba(0, 0, 0, 0.15);
-}
-
-.mega-box .content .row {
-  /* width: calc(25% - 30px); */
-  line-height: 33px;
-  justify-content: center;
-  display: flex;
-  flex-direction: column;
-  flex-wrap: wrap;
-}
-
-.content {
-  display: flex;
-  flex-direction: row;
-  gap: 20px;
-}
-
-.content .row {
-  flex: 1;
-}
-
-.content .row img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.content .row header {
-  color: #fff;
-  font-size: 18px;
-  font-weight: 500;
-  text-align: center;
-  cursor: pointer;
-  /* border-bottom: 1px solid rgba(255,255,255,0.03);; */
-  /* text-overflow: inherit; */
-}
-
-.content .row header:hover {
-  color: #abc4e4;
-}
-
-/* .content .row .mega-links{
-  /* margin-left: -40px; 
-}*/
-.row .mega-links li {
-  /* padding: 0 20px; */
-  margin-top: 0px;
-  margin-left: 4px;
-  padding-left: 0px;
-}
-
-.row .mega-links li a {
-  padding-top: 0px;
-  padding-bottom: 0px;
-  /* padding-left: 0px; */
-  /* padding: 0 20px; */
-  color: #d9d9d9;
-  font-size: 11px;
-  display: block;
-}
-
-.row .mega-links li a:hover {
-  color: #f2f2f2;
-}
-
-.wrapper .btn {
-  color: #fff;
-  font-size: 20px;
-  cursor: pointer;
-  display: none;
-}
-
-.wrapper .btn.close-btn {
-  position: absolute;
-  right: 30px;
-  top: 10px;
-}
-
-.navAswan .btn.menu-btn {
-  display: none;
-}
-
-#contenedor_carrusel {
-  margin-top: 110px;
-}
-
-.cont-ajuste-menu {
-  margin-top: 110px;
-}
-
-#inicio_sesion_texto {
-  color: #f2f2f2;
-}
-
-#nav_users {
-  z-index: 0;
-}
-
-@media screen and (max-width: 980px) {
-  .content {
-    /* flex-direction: column; */
-    height: auto;
-    /* overflow-y: scroll; */
-  }
-
+  /* Ocultar nav de mobile */
   #nav_users {
-    z-index: 99;
+    display: none !important;
   }
 
-  /* Fondo oscuro solo para mega-box que NO sean de #nav_users */
-  .wrapper .nav-links .mega-box .content:not(#nav_users .mega-box .content) {
-    background: #3A3B3C;
+  /* Contenedor del panel desplegable grande */
+  #desktop-mega-panel {
+    display: block !important;
+    position: fixed;
+    top: 62px;
+    left: 0;
+    right: 0;
+    width: 100%;
+    background-color: #f5f5f5; /* Fondo gris muy claro de la imagen */
+    border-bottom: 3px solid var(--main-color); /* Borde inferior rojo corporativo */
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    z-index: 1020;
+    transform: translateY(-110%);
+    opacity: 0;
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s ease;
+    pointer-events: none;
+    max-height: calc(100vh - 62px);
+    overflow-y: auto;
+  }
+
+  /* Mostrar panel cuando tiene clase activo */
+  #desktop-mega-panel.activo {
+    transform: translateY(0);
+    opacity: 1;
+    pointer-events: all;
+  }
+
+  .dmp-inner {
+    display: flex;
+    flex-wrap: nowrap;
+    justify-content: space-evenly;
+    gap: 15px;
+    padding: 30px 40px;
+    max-width: 1350px;
+    margin: 0 auto;
+  }
+
+  /* Cada columna = una categoría principal */
+  .desktop-col {
+    flex: 1;
+    min-width: 150px;
+    max-width: 200px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Encabezado de la columna (título en mayúsculas negritas con borde inferior) */
+  .category-header {
+    font-size: 13px;
+    font-weight: 800;
+    color: #1a202c;
+    text-transform: uppercase;
+    padding-bottom: 8px;
+    margin-bottom: 14px;
+    border-bottom: 2px solid var(--main-color); /* Línea roja del e-commerce */
+    letter-spacing: 0.5px;
+  }
+
+  .category-content-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .group-segment {
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Título del grupo (sin viñetas, negrita) */
+  .group-title-header {
+    font-size: 12px;
+    font-weight: 700;
+    color: #2d3748;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+    cursor: pointer;
+    transition: color 0.15s ease;
+  }
+
+  .group-title-header:hover {
+    color: var(--main-color);
+  }
+
+  /* Listado de familias */
+  .mega-links-desktop {
+    list-style: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  /* Items de subcategoría (familias) - con triángulo gris ▸ */
+  .mega-links-desktop li {
+    list-style: none !important;
+    position: relative;
+    padding-left: 12px !important;
+    margin: 3px 0 !important;
+  }
+
+  .mega-links-desktop li::before {
+    content: "▸";
+    position: absolute;
+    left: 0;
+    color: #a0aec0; /* Triángulo gris */
+    font-size: 9px;
+    line-height: 1.6;
+  }
+
+  .mega-links-desktop li a {
+    color: #4a5568;
+    text-decoration: none;
+    font-size: 11.5px;
+    font-weight: 500;
+    transition: color 0.15s ease;
+    display: inline;
+  }
+
+  .mega-links-desktop li a:hover {
+    color: var(--main-color);
+    text-decoration: underline;
   }
 
   #contenedor_carrusel {
-    margin-top: 135px;
+    margin-top: 62px;
   }
-
   .cont-ajuste-menu {
-    margin-top: 135px;
+    margin-top: 62px;
+  }
+}
+
+/* ============================================================
+   ESTILOS DISPOSITIVOS MÓVILES (Mobile <= 980px)
+   ============================================================ */
+@media screen and (max-width: 980px) {
+
+  #desktop-mega-panel {
+    display: none !important;
   }
 
-  .navAswan .btn.menu-btn {
-    display: block;
+  .nav-aswan-layout {
+    padding: 0 0.75rem;
+    gap: 0.4rem;
+    min-height: 56px;
   }
 
-  nav .wrapper {
-    position: absolute;
+  .nav-search-form {
+    max-width: none;
   }
 
+  .mis-compras-text,
+  .btn-categorias {
+    display: none !important;
+  }
+
+  .menu-btn-mobile {
+    display: block !important;
+    color: #fff;
+    font-size: 20px;
+    cursor: pointer;
+    margin-right: 5px;
+  }
+
+  #nav_users {
+    display: block !important;
+    position: static !important;
+    transform: none !important;
+    opacity: 1 !important;
+    pointer-events: all !important;
+  }
+
+  /* Ocultar checkboxes y radios */
+  nav input {
+    display: none;
+  }
+
+  /* Botones del side panel */
   .wrapper .btn {
+    color: #fff;
+    font-size: 20px;
+    cursor: pointer;
     display: block;
+  }
+
+  .wrapper .btn.close-btn {
+    position: absolute;
+    right: 25px;
+    top: 15px;
+  }
+
+  /* Deslizamiento del panel lateral */
+  #menu-btn:checked ~ .nav-links {
+    left: 0%;
   }
 
   .wrapper .nav-links {
     position: fixed;
     height: 100vh;
     width: 100%;
-    max-width: 350px;
+    max-width: 320px;
     top: 0;
     left: -100%;
     background: #242526;
@@ -254,425 +377,109 @@ nav .wrapper {
     overflow-y: auto;
     box-shadow: 0px 15px 15px rgba(0, 0, 0, 0.18);
     transition: all 0.3s ease;
+    z-index: 2000;
   }
 
-  /* custom scroll bar */
-  ::-webkit-scrollbar {
-    width: 10px;
-  }
-
-  ::-webkit-scrollbar-track {
-    background: #242526;
-  }
-
-  ::-webkit-scrollbar-thumb {
-    background: #3A3B3C;
-  }
-
-  #menu-btn:checked~.nav-links {
-    left: 0%;
-  }
-
-  #menu-btn:checked~.btn.menu-btn {
-    display: none;
-  }
-
-  #close-btn:checked~.btn.menu-btn {
-    display: block;
-  }
-
+  /* Items de categoría vertical en mobile */
   .nav-links li {
+    list-style: none;
     margin: 15px 10px;
-  }
-
-  .nav-links li a {
-    padding: 0 20px;
-    display: block;
-    font-size: 20px;
-  }
-
-  .nav-links .drop-menu {
-    position: static;
-    opacity: 1;
-    top: 65px;
-    visibility: visible;
-    padding-left: 20px;
-    width: 100%;
-    max-height: 0px;
-    overflow: hidden;
-    box-shadow: none;
-    transition: all 0.3s ease;
-  }
-
-  #showDrop:checked~.drop-menu,
-  #dm_arte:checked~.mega-box {
-    max-height: 100%;
-    overflow: auto;
-  }
-
-  #showDrop:checked~.drop-menu,
-  #dm_bazar:checked~.mega-box {
-    max-height: 100%;
-    overflow: auto;
-  }
-
-  #showDrop:checked~.drop-menu,
-  #dm_escolar:checked~.mega-box {
-    max-height: 100%;
-    overflow: auto;
-  }
-
-  #showDrop:checked~.drop-menu,
-  #dm_manualidades:checked~.mega-box {
-    max-height: 100%;
-    overflow: auto;
-  }
-
-  #showDrop:checked~.drop-menu,
-  #dm_tecnologia:checked~.mega-box {
-    max-height: 100%;
-    overflow: auto;
-  }
-
-  #showDrop:checked~.drop-menu,
-  #dm_papeleria:checked~.mega-box {
-    max-height: 100%;
-    overflow: auto;
-  }
-
-  .mega-box {
-    max-height: 0;
-    overflow: hidden;
-    transition: max-height 0.5s ease-in-out;
-  }
-
-  #showDrop:checked~.drop-menu,
-  #dm_utiles:checked~.mega-box {
-    max-height: 100%;
-    overflow: auto;
-  }
-
-  .nav-links .desktop-item {
-    display: none;
   }
 
   .nav-links .mobile-item {
     display: block;
     color: #f2f2f2;
-    font-size: 20px;
+    font-size: 18px;
     font-weight: 500;
     padding-left: 20px;
     cursor: pointer;
     border-radius: 5px;
-    transition: all 0.3s ease;
+    line-height: 40px;
   }
 
   .nav-links .mobile-item:hover {
     background: #3A3B3C;
   }
 
-  .drop-menu li {
-    margin: 0;
-  }
-
-  .drop-menu li a {
-    border-radius: 5px;
-    font-size: 18px;
-  }
-
+  /* Mega-box mobile es acordeón colapsable */
   .mega-box {
-    position: static;
-    top: 65px;
-    opacity: 1;
-    visibility: visible;
-    padding: 0 20px;
-    max-height: 0px;
+    position: static !important;
+    max-height: 0;
     overflow: hidden;
-    transition: all 0.3s ease;
+    transition: max-height 0.4s ease-in-out;
   }
 
+  /* Apertura del acordeón mediante checkboxes */
+  #dm_arte:checked ~ .mega-box,
+  #dm_bazar:checked ~ .mega-box,
+  #dm_manualidades:checked ~ .mega-box,
+  #dm_papeleria:checked ~ .mega-box,
+  #dm_tecnologia:checked ~ .mega-box,
+  #dm_utiles:checked ~ .mega-box {
+    max-height: 100%;
+    overflow: auto;
+  }
+
+  /* Contenedor del acordeón */
   .mega-box .content {
-    box-shadow: none;
-    flex-direction: column;
-    padding: 20px 20px 0 20px;
-  }
-
-  .mega-box .content .row {
-    width: 100%;
-    margin-bottom: 15px;
-    border-top: 1px solid rgba(255, 255, 255, 0.08);
-  }
-
-  .mega-box .content .row:nth-child(1),
-  .mega-box .content .row:nth-child(2) {
-    border-top: 0px;
-  }
-
-  .content .row .mega-links {
-    border-left: 0px;
-    padding-left: 15px;
-  }
-
-  .row .mega-links li {
-    margin: 0;
-  }
-
-  .content .row header {
-    font-size: 19px;
-  }
-}
-
-nav input {
-  display: none;
-}
-
-.body-text {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  width: 100%;
-  text-align: center;
-  padding: 0 30px;
-}
-
-.body-text div {
-  font-size: 45px;
-  font-weight: 600;
-}
-
-/* ========================================
-   ESTILOS PERSONALIZADOS PARA MEGA MENÚ
-   ======================================== */
-
-/* Eliminar espacio en blanco entre header y menú */
-#nav_users {
-  margin-top: 0 !important;
-  padding-top: 0 !important;
-}
-
-.containerAswan {
-  margin-bottom: 0 !important;
-  padding-bottom: 0 !important;
-}
-
-/* Deshabilitar el comportamiento hover por defecto */
-#nav_users .nav-links>li:hover .mega-box {
-  opacity: 0 !important;
-  pointer-events: none !important;
-  top: 0 !important;
-  visibility: hidden !important;
-}
-
-/* Contenedor del mega menú con límite de ancho */
-#nav_users .mega-box {
-  max-width: 100vw !important;
-  left: 0 !important;
-  right: 0 !important;
-  transform: none !important;
-  transition: opacity 0.2s ease, visibility 0.2s ease, top 0.2s ease !important;
-  visibility: hidden;
-  will-change: opacity, visibility;
-}
-
-/* Mostrar mega menú solo cuando tiene la clase 'active' (por click) */
-#nav_users .nav-links>li .mega-box.active {
-  opacity: 1 !important;
-  pointer-events: all !important;
-  top: 40px !important;
-  visibility: visible !important;
-  transition: opacity 0.2s ease, visibility 0.2s ease, top 0.2s ease !important;
-}
-
-/* Mejorar el espaciado del contenedor principal del mega menú */
-#nav_users .mega-box .content {
-  padding: 20px 15px !important;
-  display: flex;
-  flex-wrap: nowrap;
-  gap: 10px;
-  justify-content: space-evenly;
-  overflow-x: hidden;
-  overflow-y: hidden;
-  max-width: 100%;
-  box-sizing: border-box;
-}
-
-/* Estilo para cada columna (row) del mega menú */
-#nav_users .mega-box .content .row {
-  flex: 1 1 0;
-  min-width: 150px;
-  max-width: 180px;
-  margin: 0 !important;
-  padding: 8px;
-  background: rgba(255, 255, 255, 0.03);
-  border-radius: 6px;
-  display: flex;
-  flex-direction: column;
-  box-sizing: border-box;
-}
-
-/* Estilo para los headers (títulos amarillos) */
-#nav_users .mega-box .content .row header {
-  position: relative;
-  margin-bottom: 10px !important;
-  padding-bottom: 6px;
-  border-bottom: 2px solid rgba(255, 255, 255, 0.3);
-  cursor: pointer;
-  transition: color 0.2s ease;
-  font-size: 0.88rem;
-  line-height: 1.3;
-  word-wrap: break-word;
-  overflow-wrap: break-word;
-  hyphens: auto;
-  max-height: 2.6em;
-  overflow: hidden;
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-}
-
-#nav_users .mega-box .content .row header:hover {
-  color: var(--gray) !important;
-}
-
-/* Contenedor de la lista con scroll */
-#nav_users .mega-box .content .row .mega-links {
-  max-height: 120px;
-  overflow-y: auto;
-  overflow-x: hidden;
-  padding-right: 6px;
-  margin: 0;
-  list-style: none;
-}
-
-/* Estilo para el scrollbar */
-#nav_users .mega-box .content .row .mega-links::-webkit-scrollbar {
-  width: 5px;
-}
-
-#nav_users .mega-box .content .row .mega-links::-webkit-scrollbar-track {
-  background: rgba(255, 255, 255, 0.05);
-  border-radius: 3px;
-}
-
-#nav_users .mega-box .content .row .mega-links::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.4);
-  border-radius: 3px;
-}
-
-#nav_users .mega-box .content .row .mega-links::-webkit-scrollbar-thumb:hover {
-  background: rgba(255, 255, 255, 0.6);
-}
-
-/* Estilo para cada item de la lista */
-#nav_users .mega-box .content .row .mega-links li {
-  margin: 0 0 5px 0 !important;
-  padding: 0 !important;
-}
-
-#nav_users .mega-box .content .row .mega-links li a {
-  display: block;
-  padding: 5px 8px !important;
-  border-radius: 4px;
-  transition: background 0.15s ease, padding-left 0.15s ease;
-  line-height: 1.3;
-  font-size: 0.85rem;
-  word-wrap: break-word;
-  overflow-wrap: break-word;
-}
-
-#nav_users .mega-box .content .row .mega-links li a:hover {
-  background: rgba(255, 255, 255, 0.1);
-  padding-left: 12px !important;
-}
-
-/* Mejorar el espaciado del item del menú desktop */
-#nav_users .nav-links>li {
-  margin: 0 5px;
-}
-
-#nav_users .nav-links>li>a.desktop-item {
-  padding: 12px 18px;
-  cursor: pointer;
-  user-select: none;
-}
-
-/* Indicador visual cuando el menú está activo */
-#nav_users .nav-links>li .mega-box.active~a.desktop-item,
-#nav_users .nav-links>li:has(.mega-box.active)>a.desktop-item {
-  background: rgba(255, 255, 255, 0.1);
-  border-radius: 4px;
-}
-
-/* Responsive: ajustes para pantallas más pequeñas */
-@media screen and (max-width: 970px) {
-
-  /* En móvil, NO aplicar los estilos de click de desktop */
-  #nav_users .nav-links>li:hover .mega-box {
-    opacity: 1 !important;
-    pointer-events: all !important;
-    visibility: visible !important;
-  }
-
-  /* Contenedor principal - gris oscuro */
-  #nav_users .mega-box .content {
     background: #3A3B3C !important;
-    padding: 10px !important;
-    box-shadow: none !important;
+    padding: 10px 10px 10px 20px !important;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
   }
 
-  /* Tarjetas - gris más oscuro, 100% de ancho */
-  #nav_users .mega-box .content .row {
-    background: #2d2e2f !important;
-    padding: 12px !important;
-    margin: 0 0 10px 0 !important;
-    border-radius: 6px !important;
-    border: none !important;
-    box-shadow: none !important;
+  /* Tarjetas del acordeón */
+  .mega-box .content .row {
     width: 100% !important;
-    min-width: auto !important;
-    max-width: none !important;
-    box-sizing: border-box !important;
+    background: #2d2e2f !important;
+    padding: 10px !important;
+    border-radius: 6px !important;
+    display: flex;
+    flex-direction: column;
   }
 
-  /* Headers - amarillo */
-  #nav_users .mega-box .content .row header {
+  /* Encabezados en mobile */
+  .mega-box .content .row header {
     color: #fff !important;
-    font-size: 0.95rem !important;
+    font-size: 0.9rem !important;
     font-weight: 600 !important;
-    text-align: left !important;
-    margin: 0 0 10px 0 !important;
-    padding: 0 0 8px 0 !important;
-    border-bottom: 1px solid rgba(255, 193, 7, 0.3) !important;
+    text-transform: uppercase;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
+    padding-bottom: 6px;
+    margin-bottom: 8px;
   }
 
-  /* Lista */
-  #nav_users .mega-box .content .row .mega-links {
+  /* Lista de familias en mobile */
+  .mega-box .content .row .mega-links {
+    list-style: none !important;
     padding: 0 !important;
     margin: 0 !important;
-    list-style: none !important;
   }
 
-  #nav_users .mega-box .content .row .mega-links li {
-    margin: 0 0 4px 0 !important;
+  .mega-box .content .row .mega-links li {
+    list-style: none !important;
+    margin: 4px 0 !important;
     padding: 0 !important;
-    list-style: none !important;
   }
 
-  /* Links - gris claro */
-  #nav_users .mega-box .content .row .mega-links li a {
+  /* Enlaces de familia en mobile */
+  .mega-box .content .row .mega-links li a {
     color: #d9d9d9 !important;
     font-size: 0.85rem !important;
-    padding: 8px 10px !important;
+    padding: 4px 0 !important;
     display: block !important;
-    border-radius: 4px !important;
-    transition: background 0.2s ease !important;
-    background: transparent !important;
+    transition: color 0.2s !important;
   }
 
-  /* Hover */
-  #nav_users .mega-box .content .row .mega-links li a:hover {
+  .mega-box .content .row .mega-links li a:hover {
     color: #ffffff !important;
-    background: rgba(255, 255, 255, 0.1) !important;
+  }
+
+  #contenedor_carrusel {
+    margin-top: 56px;
+  }
+  .cont-ajuste-menu {
+    margin-top: 56px;
   }
 }

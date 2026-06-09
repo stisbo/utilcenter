@@ -34,9 +34,8 @@ try {
     $mail->Port       = 2525;
 
     //Recipients
-    $mail->setFrom($row4[0]->emailRemitente, 'Aswan');
-    // $mail->setFrom('notificacion@superaswan.com', 'Aswan');
-    $mail->addAddress('info@superaswan.com', '');     //Add a recipient
+    $mail->setFrom($row4[0]->emailRemitente, 'Util Center');
+    $mail->addAddress('info@utilcenter.com', '');     //Add a recipient
 
     //Content
     $mail->isHTML(true);                                  //Set email format to HTML

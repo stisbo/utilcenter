@@ -18,8 +18,8 @@ if (sizeof($contenido_ver) == 0) {
 
 <head>
     <meta charset="UTF-8">
-    <meta name="description" content="Aswan">
-    <meta name="keywords" content="Aswan, html">
+    <meta name="description" content="Utilcenter">
+    <meta name="keywords" content="Utilcenter, html">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <title>Tiempo y Costos de Envio</title>
@@ -81,7 +81,7 @@ if (sizeof($contenido_ver) == 0) {
                         </div>
                         <div class="col-lg-12">
                             <div class="contexto_nosotros espaciado">
-                                <span>Aswan para sus Clientes pone a conocimiento su política de envios.<br><br>
+                                <span>Util Center para sus Clientes pone a conocimiento su política de envios.<br><br>
                                     <ul>
                                         <li>Tanto para pedidos Nacionales y locales, asegúrese de ingresar los datos correctos (Nombre, dirección de entrega, numero de contacto y referencia geográfica).</li>
                                         <li>Al momento de la compra, está aceptando los términos y condiciones de entrega detallados a continuación:</li>
@@ -90,7 +90,7 @@ if (sizeof($contenido_ver) == 0) {
                                     <h3><b>Despacho de pedidos:</b></h3>
                                     <br>
                                     Los despachos de las categorías de Escolares, Oficina, Arte, Manualidades y misceláneos se realizan de lunes a sábados en el horario de 10 a.m. a 18 p.m.<br><br>
-                                    La entrega por delivery a nivel local, para el caso de condominios, viviendas multifamiliares, edificios, almacenes o afines, se realizará en la puerta principal del acceso a los mismos. En el supuesto de evidenciarse inconvenientes durante la entrega del pedido como consecuencia de calles en construcción, restricciones de acceso por vallas de seguridad, restricciones por disposiciones legales, situaciones de peligro o afines; ASWAN estará facultado a realizar la anulación del pedido y procederá con devolver el importe total de la compra.<br><br>
+                                    La entrega por delivery a nivel local, para el caso de condominios, viviendas multifamiliares, edificios, almacenes o afines, se realizará en la puerta principal del acceso a los mismos. En el supuesto de evidenciarse inconvenientes durante la entrega del pedido como consecuencia de calles en construcción, restricciones de acceso por vallas de seguridad, restricciones por disposiciones legales, situaciones de peligro o afines; UTIL CENTER estará facultado a realizar la anulación del pedido y procederá con devolver el importe total de la compra.<br><br>
 
                                     En caso el pedido tenga un volumen o peso que exceda las capacidades habituales de nuestro sistema de reparto, estaremos cotizando una unidad apropiada a su pedido, y será inmediatamente comunicado a su correo electrónico.<br><br><br>
                                     <h3><b>Entregas:</b></h3>
@@ -105,7 +105,7 @@ if (sizeof($contenido_ver) == 0) {
                                         <li>Si realizas el pedido el domingo o feriado, tu pedido se entregará en un máximo de 72 horas.</li>
                                     </ul>
                                     <br>
-                                    Si el cliente no se encuentra en domicilio dentro del plazo de entrega de 24 horas, ASWAN no será responsable del plazo de reprogramación ni cualquier otro concepto.
+                                    Si el cliente no se encuentra en domicilio dentro del plazo de entrega de 24 horas, UTIL CENTER no será responsable del plazo de reprogramación ni cualquier otro concepto.
                                     <br><br><br>
                                     <h3><b>Envíos Interprovinciales e interdepartamentales: </b></h3>
                                     <br>

@@ -32,11 +32,11 @@ if($method == "OPTIONS") {
 
 <head>
     <meta charset="UTF-8">
-    <meta name="description" content="Aswan">
-    <meta name="keywords" content="Aswan, html">
+    <meta name="description" content="Util Center">
+    <meta name="keywords" content="Util Center, html, Utiles, Tecnologia, Manualidades, Bazar">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <title>Super Aswan</title>
+    <title>Util Center</title>
 
     <!-- Google Font -->
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@200;300;400;600;900&display=swap" rel="stylesheet">
@@ -93,16 +93,20 @@ if($method == "OPTIONS") {
     <br>
 
 <br>
-    <div class="container vermas">
-        <h5><a onclick="lista_prodcutos_busqueda(2)">OFERTAS</a></h5>
-    </div> 
-    <div class="container marcasfondo">
-        <div class="col-lg-12 col-md-12 col-sm-12" id="imagenes_promocion">
-        </div>
-        <div class="row " style="justify-content:center;">
-            <div class="col-lg-3 col-md-3 col-sm-3">
-                <div class=" vermas" >
-                    <h5><a onclick="lista_prodcutos_busqueda(2)">Ver Mas</a></h5>
+    <!-- OFERTAS: panel fijo + carrusel -->
+    <div class="container ofertas-section">
+        <div class="row no-gutters align-items-center">
+            <!-- Columna izquierda: titulo + boton fijo -->
+            <div class="col-12 col-sm-3 col-md-2 ofertas-lateral">
+                <div class="ofertas-lateral-inner">
+                    <h2 class="ofertas-titulo">Ofertas</h2>
+                    <a onclick="lista_prodcutos_busqueda(2)" class="ofertas-btn-vermas">Ver más</a>
+                </div>
+            </div>
+            <!-- Columna derecha: carrusel de productos -->
+            <div class="col-12 col-sm-9 col-md-10 ofertas-carrusel-col">
+                <div class="owl-carousel ofertas-productos-slider" id="imagenes_promocion">
+                    <!-- Items cargados dinámicamente -->
                 </div>
             </div>
         </div>
@@ -110,38 +114,43 @@ if($method == "OPTIONS") {
     <br>
     <br>
     <br>
-    <div class="container vermas">
-        <h5><a onclick="lista_prodcutos_busqueda(5)">Productos Nuevos</a></h5>
-    </div>
-    <div class="container marcasfondo">
-            <div class="col-lg-12 col-md-12 col-sm-12" id="productos-nuevos">
-            </div>
-            <div class="row " style="justify-content:center;">
-                <div class="col-lg-3 col-md-3 col-sm-3">
-                    <div class="banner__pic vermas">
-                    <h5><a onclick="lista_prodcutos_busqueda(5)">Ver Mas</a></h5>
-                    </div>
+    <!-- PRODUCTOS NUEVOS: panel fijo + carrusel -->
+    <div class="container ofertas-section">
+        <div class="row no-gutters align-items-center">
+            <!-- Columna izquierda: titulo + boton fijo -->
+            <div class="col-12 col-sm-3 col-md-2 ofertas-lateral">
+                <div class="ofertas-lateral-inner">
+                    <h2 class="ofertas-titulo">Nuevos</h2>
+                    <a onclick="lista_prodcutos_busqueda(5)" class="ofertas-btn-vermas">Ver más</a>
                 </div>
             </div>
+            <!-- Columna derecha: carrusel de productos -->
+            <div class="col-12 col-sm-9 col-md-10 ofertas-carrusel-col">
+                <div class="owl-carousel ofertas-productos-slider" id="productos-nuevos">
+                    <!-- Items cargados dinámicamente -->
+                </div>
+            </div>
+        </div>
     </div>
     <br><br><br><br>
 
 
-    <div class="banner">
-        <div class="container">
-            <div class=" vermas">
-                <h5><a href="vermasmarcas.php">Marcas</a></h5>
-            </div>
-            <div class="col-lg-12 col-md-12 col-sm-12" id="imagenes_promocion_marcas">
-            </div>
-            <div class="row " style="justify-content:center;">
-                <div class="col-lg-3 col-md-3 col-sm-3">
-                    <div class="banner__pic vermas">
-                    <h5><a href="vermasmarcas.php">Ver Mas</a></h5>
-                    </div>
+    <!-- MARCAS: carrusel izquierda + panel fijo derecha -->
+    <div class="container ofertas-section">
+        <div class="row no-gutters align-items-center">
+            <!-- Columna izquierda: carrusel de marcas -->
+            <div class="col-12 col-sm-9 col-md-10 ofertas-carrusel-col">
+                <div class="owl-carousel ofertas-productos-slider" id="imagenes_promocion_marcas">
+                    <!-- Items cargados dinámicamente -->
                 </div>
             </div>
-
+            <!-- Columna derecha: titulo + boton fijo -->
+            <div class="col-12 col-sm-3 col-md-2 ofertas-lateral ofertas-lateral--right">
+                <div class="ofertas-lateral-inner">
+                    <h2 class="ofertas-titulo">Marcas</h2>
+                    <a href="vermasmarcas.php" class="ofertas-btn-vermas">Ver más</a>
+                </div>
+            </div>
         </div>
     </div>
     <br>
@@ -211,8 +220,8 @@ if($method == "OPTIONS") {
 
     <script>
         $(document).ready(function () {
-            listar_productos(4,0,1);
-            listar_marcas(4,0,0);
+            listar_productos(6,0,1);
+            listar_marcas(8,0,0);
             iniciar_carrusel();
 
             // Toggle expanded class for altura_texto

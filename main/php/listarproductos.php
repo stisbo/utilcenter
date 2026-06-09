@@ -34,51 +34,30 @@ if (isset($_POST['num'])) {
     $no = 0;
     foreach ($contenido as $row) {
         $idProducto = $row->idProducto;
-        $nombre = $row->nombreComercial;
-        $pre_cajape01 = $row->pre_cajape01;
-        $precioU1 = $row->precioU1;
-        $precio = $row->{'precioU' . $precio_id};
-        $idLinea = $row->idLinea;
-        $tipoVenta = $row->tipoVenta;
-        if ($no == 0 || $no % 4 == 0) {
-            if ($contehtml == '') {
-                $contehtml .= '<div class="row"><div class="col-sm-6 form-inline">';
-            } else {
-                $contehtml .= '</div></div><div class="row"><div class="col-sm-6 form-inline">';
-            }
-        } elseif ($no % 2 == 0) {
-            $contehtml .= '</div><div class="col-sm-6 form-inline">';
-        }
-        $time = time();
-        // $imagenpro = '../webinventario/producto/base_imagen/utilcenter/normal/1_'.$idProducto.'.jpg?t='.$time;
-        $imagenpro = 'https://webinventario.com/producto/base_imagen/utilcenter/normal/1_' . $idProducto . '.jpg?t=' . $time;
-        // // echo $imagenpro;
-        // if (file_exists($imagenpro)) {
-        //     $imagenpro = '../webinventario/producto/base_imagen/utilcenter/normal/1_'.$idProducto.'.jpg';
-        // } else {
-        //     $imagenpro = '../webinventario/producto/base_imagen/utilcenter/normal/1_0.jpg';
-        // }
+        $nombre     = $row->nombreComercial;
+        $precio     = $row->{"precioU{$precio_id}"};
+        $idLinea    = $row->idLinea;
+        $time       = time();
+        $imagenpro  = "https://webinventario.com/producto/base_imagen/utilcenter/normal/1_{$idProducto}.jpg?t={$time}";
+        $imgfallback = "https://webinventario.com/producto/base_imagen/utilcenter/normal/1_0.jpg";
+        $precioFmt  = number_format(floatval($precio), 2, '.', '');
 
-        $contehtml .= '<div class="col-sm-6">
-                                    <div class="banner__pic ofertafondo productoimagen">
-                                        <div class="row">
-                                            <div class="col-sm-12">
-                                                <a onclick="ver_detalle(' . $idProducto . ', '.$idLinea.')">
-                                                    <img class="img-responsive" src="' . $imagenpro . '" alt="' . $nombre . '" style="height:100%;" title="' . $nombre . '-' . $idProducto . '">
-                                                </a>
-                                            </div>
-                                        </div>
-                                        <div class="row">
-                                            <div class="col-sm-12 ">
-                                                <output class="altura_texto"><b>' . $nombre . '</b></output>';
-        $contehtml .= '<output>' .  number_format(floatval($precio), 2, '.', ''). '</output>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>';
-        $no += 1;
+        $contehtml .= <<<HTML
+<div class="oferta-item" onclick="ver_detalle({$idProducto}, {$idLinea})" style="cursor:pointer;">
+    <div class="oferta-item__img">
+        <img src="{$imagenpro}"
+             onerror="this.src='{$imgfallback}'"
+             alt="{$nombre}"
+             title="{$nombre}">
+    </div>
+    <div class="oferta-item__info">
+        <p class="oferta-item__nombre">{$nombre}</p>
+        <p class="oferta-item__precio">Bs. {$precioFmt}</p>
+    </div>
+</div>
+HTML;
+        $no++;
     }
-    $contehtml .= '</div></div>';
     $statu = 1;
 } else {
     $contehtml = '';

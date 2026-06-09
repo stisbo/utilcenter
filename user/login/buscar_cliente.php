@@ -294,7 +294,7 @@
 
                 // $mail->SMTPDebug = 2; 
                 // $mail->Debugoutput = 'html';
-                $mail->setFrom('info@superaswan.com', 'ASWAN');    //correo de donde se envira el correo
+                $mail->setFrom('info@superaswan.com', 'Util Center');    //correo de donde se envira el correo
                 $mail->addAddress($email, $titulo);    //correo a donde se enviara el correo, el nombre es opcional
                                                                                 //tambien se puede enviar a otros correos a la vez
                 //Attachments - para los archivos adjuntos

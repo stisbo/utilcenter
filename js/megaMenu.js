@@ -1,79 +1,99 @@
-// Manejar clicks en los títulos de categorías (headers amarillos)
-$('.link-lg').click((e)=>{
-  e.preventDefault();
-  window.location.href = `shop-grid.php?lna=${e.target.dataset.linea}&gp=${e.target.dataset.grupo}`;
-})
+/**
+ * megaMenu.js — Util Center
+ *
+ * Lógica para alternar la visibilidad del mega menú en Desktop y Mobile.
+ */
 
-// Manejar clicks en los items de familia
-$('.link-lgf').click((e)=>{
-  e.preventDefault();
-  console.log(e.target.dataset)
-  window.location.href = `shop-grid.php?lna=${e.target.dataset.linea}&gp=${e.target.dataset.grupo}&fl=${e.target.dataset.familia}`;
-})
+document.addEventListener('DOMContentLoaded', function () {
 
-// Manejar clicks en los items del menú desktop para mostrar/ocultar mega menú
-document.addEventListener('DOMContentLoaded', function() {
-  const desktopItems = document.querySelectorAll('.desktop-item');
-  
-  desktopItems.forEach((item) => {
-    item.addEventListener('click', function(e) {
-      e.preventDefault();
+  var toggleBtn    = document.getElementById('toggle-mega-menu');
+  var desktopPanel = document.getElementById('desktop-mega-panel');
+  var menuBtnRadio = document.getElementById('menu-btn'); // Radio button para mobile
+
+  /* --- Clic en el botón "Categorías" --- */
+  if (toggleBtn) {
+    toggleBtn.addEventListener('click', function (e) {
       e.stopPropagation();
-      
-      const parentLi = this.closest('li');
-      const megaBox = parentLi.querySelector('.mega-box');
-      
-      // Verificar si este menú ya está abierto
-      const isOpen = megaBox.classList.contains('active');
-      
-      // Cerrar todos los mega menús
-      document.querySelectorAll('.mega-box').forEach(box => {
-        box.classList.remove('active');
-      });
-      
-      // Si no estaba abierto, abrirlo
-      if (!isOpen) {
-        megaBox.classList.add('active');
+
+      if (window.innerWidth > 980) {
+        // En desktop: Alternar la clase "activo" en el panel grande y en el botón
+        if (desktopPanel) {
+          desktopPanel.classList.toggle('activo');
+        }
+        toggleBtn.classList.toggle('activo');
+      } else {
+        // En mobile: Abrir el menú lateral marcando el radio button
+        if (menuBtnRadio) {
+          menuBtnRadio.checked = true;
+        }
       }
     });
-  });
-  
-  // Cerrar mega menú al hacer click fuera
-  document.addEventListener('click', function(e) {
-    if (!e.target.closest('.nav-links li')) {
-      document.querySelectorAll('.mega-box').forEach(box => {
-        box.classList.remove('active');
-      });
+  }
+
+  /* --- Cerrar el panel desktop al hacer clic fuera del mismo --- */
+  document.addEventListener('click', function (e) {
+    if (window.innerWidth <= 980) return;
+    if (!desktopPanel) return;
+
+    var clickAdentroPanel = desktopPanel.contains(e.target);
+    var clickAdentroBoton = toggleBtn && toggleBtn.contains(e.target);
+
+    if (!clickAdentroPanel && !clickAdentroBoton) {
+      desktopPanel.classList.remove('activo');
+      if (toggleBtn) toggleBtn.classList.remove('activo');
     }
   });
-});
 
-const checkboxes = document.querySelectorAll('input[type="checkbox"][name="arbol_menu"]');
-
-// Agregar un evento de clic a cada checkbox (para móvil)
-checkboxes.forEach((checkbox) => {
-  checkbox.addEventListener('click', () => {
-    // Desmarcar todos los checkboxes excepto el que se hizo clic
-    checkboxes.forEach((otherCheckbox) => {
-      if (otherCheckbox !== checkbox) {
-        otherCheckbox.checked = false;
+  /* --- Comportamiento Móvil: Asegurar que solo un acordeón de categoría esté expandido --- */
+  var checkboxes = document.querySelectorAll('input[type="checkbox"][name="arbol_menu"]');
+  checkboxes.forEach(function (cb) {
+    cb.addEventListener('click', function () {
+      if (window.innerWidth <= 980) {
+        checkboxes.forEach(function (other) {
+          if (other !== cb) {
+            other.checked = false;
+          }
+        });
       }
     });
   });
+
+  /* --- Navegación al hacer clic en los grupos --- */
+  document.querySelectorAll('.link-lg').forEach(function (el) {
+    el.addEventListener('click', function (e) {
+      e.preventDefault();
+      var lna = el.dataset.linea;
+      var gp  = el.dataset.grupo;
+      window.location.href = 'shop-grid.php?lna=' + lna + '&gp=' + gp;
+    });
+  });
+
+  /* --- Navegación al hacer clic en las familias --- */
+  document.querySelectorAll('.link-lgf').forEach(function (el) {
+    el.addEventListener('click', function (e) {
+      e.preventDefault();
+      var lna = el.dataset.linea;
+      var gp  = el.dataset.grupo;
+      var fl  = el.dataset.familia;
+      window.location.href = 'shop-grid.php?lna=' + lna + '&gp=' + gp + '&fl=' + fl;
+    });
+  });
+
 });
-function cerrarSesion() {
+
+/* --- Función cerrar sesión --- */
+function cerra_session() {
   $.ajax({
     url: './user/login/logout.php',
     type: 'POST',
     dataType: 'json',
-    success: function(respuesta) {
+    success: function (respuesta) {
       if (respuesta.status === 'ok') {
-        window.location.href = "./index.php";
+        window.location.href = './index.php';
       }
     },
-    error: function() {
-      console.log('Error en la comunicación con el servidor');
+    error: function () {
+      console.log('Error al cerrar sesión');
     }
   });
-
 }

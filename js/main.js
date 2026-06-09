@@ -288,25 +288,35 @@ function listar_productos(num, pag, ord) {
     success: function (response) {
       console.log(response);
       if (response.status == 1) {
-        $("#imagenes_promocion").html(response.contehtml);
-      } else {
+        var $slider = $("#imagenes_promocion");
+        // Destroy existing owl instance if re-initializing
+        if ($slider.hasClass("owl-loaded")) {
+          $slider.trigger("destroy.owl.carousel").removeClass("owl-loaded owl-drag");
+        }
+        $slider.html(response.contehtml);
+        // Init owl carousel for the ofertas slider
+        $slider.owlCarousel({
+          loop: true,
+          margin: 15,
+          dots: false,
+          nav: true,
+          navText: [
+            "<span class='fa fa-angle-left'></span>",
+            "<span class='fa fa-angle-right'></span>",
+          ],
+          smartSpeed: 600,
+          autoplay: true,
+          autoplayHoverPause: true,
+          responsive: {
+            0:   { items: 1 },
+            480: { items: 2 },
+            768: { items: 3 },
+          },
+        });
       }
     },
     beforeSend: function () {
       console.log("Esperando respuesta......");
-    },
-  });
-
-  $.ajax({
-    type: "POST",
-    url: "./main/php/paginacionproducto.php",
-    data: parametros,
-    dataType: "json",
-    beforeSend: function (objeto) {
-      $("#pagina_imagenes_promocion").html("");
-    },
-    success: function (datos) {
-      $("#pagina_imagenes_promocion").html(datos.contehtml);
     },
   });
 
@@ -318,90 +328,60 @@ function listar_productos(num, pag, ord) {
   $.ajax({
     type: "POST",
     url: "./main/php/productoAleatorio.php",
-    data: { cantidad: 4, parametro: "tipo", valor: 5, id_precio: id_precio },
+    data: { cantidad: 6, parametro: "tipo", valor: 5, id_precio: id_precio },
     dataType: "json",
-    beforeSend: function (objeto) {
+    beforeSend: function () {
       console.log("haciendo peticion de productos nuevos.......");
-      $("#productos-nuevos").html("");
     },
     success: function (datos) {
-      if (datos.success) {
-        if (datos.data.length == 4) {
-          $("#productos-nuevos").html(`
-          <div class="row">
-            <div class="col-sm-6 form-inline">
-              <div class="col-sm-6">
-                <div class="banner__pic ofertafondo productoimagen">
-                  <div class="row">
-                    <div class="col-sm-12">
-                      <a onclick="ver_detalle(${datos.data[0].idProducto}, ${datos.data[0].idLinea})">
-                        <img class="img-responsive" src="https://webinventario.com/producto/base_imagen/utilcenter/normal/1_${datos.data[0].idProducto}.jpg" onerror="this.src=\'https://webinventario.com/producto/base_imagen/utilcenter/normal/1_0.jpg\'" style="height:100%;" title="${datos.data[0].nombreComercial}">
-                      </a>
-                  </div>
-              </div>
-              <div class="row">
-                  <div class="col-sm-12 ">
-                      <output class="altura_texto"><b>${datos.data[0].nombreComercial}</b></output><output> Bs. ${Number(parseFloat(datos.data[0].precio).toFixed(2))}</output>
-                  </div>
-              </div>
-          </div>
-      </div>
-      <div class="col-sm-6">
-        <div class="banner__pic ofertafondo productoimagen">
-          <div class="row">
-            <div class="col-sm-12">
-              <a onclick="ver_detalle(${datos.data[1].idProducto},${datos.data[1].idLinea})">
-                <img class="img-responsive" src="https://webinventario.com/producto/base_imagen/utilcenter/normal/1_${datos.data[1].idProducto}.jpg" onerror="this.src=\'https://webinventario.com/producto/base_imagen/utilcenter/normal/1_0.jpg\'" style="height:100%;" title="${datos.data[1].nombreComercial}">
-              </a>
-            </div>
-          </div>
-          <div class="row">
-            <div class="col-sm-12 ">
-            <output class="altura_texto"><b>${datos.data[1].nombreComercial}</b></output><output> Bs. ${Number(parseFloat(datos.data[1].precio).toFixed(2))}</output>
-            </div>
-          </div>
-        </div>
-      </div></div><div class="col-sm-6 form-inline"><div class="col-sm-6">
-        <div class="banner__pic ofertafondo productoimagen">
-          <div class="row">
-            <div class="col-sm-12">
-              <a onclick="ver_detalle(${datos.data[2].idProducto}, ${datos.data[2].idLinea})">
-                <img class="img-responsive" src="https://webinventario.com/producto/base_imagen/utilcenter/normal/1_${datos.data[2].idProducto}.jpg" onerror="this.src=\'https://webinventario.com/producto/base_imagen/utilcenter/normal/1_0.jpg\'" style="height:100%;" title="${datos.data[2].nombreComercial}">
-              </a>
-            </div>
-          </div>
-            <div class="row">
-              <div class="col-sm-12 ">
-                <output class="altura_texto"><b>${datos.data[2].nombreComercial}</b></output><output> Bs. ${Number(parseFloat(datos.data[2].precio).toFixed(2))}</output>
-              </div>
-            </div>
-        </div>
-      </div><div class="col-sm-6">
-        <div class="banner__pic ofertafondo productoimagen">
-          <div class="row">
-            <div class="col-sm-12">
-              <a onclick="ver_detalle(${datos.data[3].idProducto}, ${datos.data[3].idLinea})">
-                <img class="img-responsive" src="https://webinventario.com/producto/base_imagen/utilcenter/normal/1_${datos.data[3].idProducto}.jpg" onerror="this.src=\'https://webinventario.com/producto/base_imagen/utilcenter/normal/1_0.jpg\'" style="height:100%;" title="${datos.data[3].nombreComercial}">
-              </a>
-            </div>
-          </div>
-            <div class="row">
-              <div class="col-sm-12 ">
-                <output class="altura_texto"><b>${datos.data[3].nombreComercial}</b></output><output> Bs. ${Number(parseFloat(datos.data[3].precio).toFixed(2))}</output>
-              </div>
-            </div>
-        </div>
-      </div></div></div>
-          `);
-        }
+      if (datos.success && datos.data.length > 0) {
+        var html = datos.data.map(function (p) {
+          var precio = Number(parseFloat(p.precio).toFixed(2));
+          var imgUrl = "https://webinventario.com/producto/base_imagen/utilcenter/normal/1_" + p.idProducto + ".jpg";
+          var imgFallback = "https://webinventario.com/producto/base_imagen/utilcenter/normal/1_0.jpg";
+          return (
+            '<div class="oferta-item" onclick="ver_detalle(' + p.idProducto + ', ' + p.idLinea + ')" style="cursor:pointer;">' +
+              '<div class="oferta-item__img">' +
+                '<img src="' + imgUrl + '" onerror="this.src=\'' + imgFallback + '\'" alt="' + p.nombreComercial + '" title="' + p.nombreComercial + '">' +
+              '</div>' +
+              '<div class="oferta-item__info">' +
+                '<p class="oferta-item__nombre">' + p.nombreComercial + '</p>' +
+                '<p class="oferta-item__precio">Bs. ' + precio + '</p>' +
+              '</div>' +
+            '</div>'
+          );
+        }).join("");
 
+        var $slider = $("#productos-nuevos");
+        if ($slider.hasClass("owl-loaded")) {
+          $slider.trigger("destroy.owl.carousel").removeClass("owl-loaded owl-drag");
+        }
+        $slider.html(html);
+        $slider.owlCarousel({
+          loop: true,
+          margin: 15,
+          dots: false,
+          nav: true,
+          navText: [
+            "<span class='fa fa-angle-left'></span>",
+            "<span class='fa fa-angle-right'></span>",
+          ],
+          smartSpeed: 600,
+          autoplay: true,
+          autoplayHoverPause: true,
+          responsive: {
+            0:   { items: 1 },
+            480: { items: 2 },
+            768: { items: 3 },
+          },
+        });
         console.log("VALORES---\n", datos.data);
       } else {
         console.log("Ocurrio un error------ ", datos);
       }
     },
     error: function (err) {
-      console.log("OCURRIO ERROR INERTNO ", err.responseText);
+      console.log("OCURRIO ERROR INTERNO ", err.responseText);
     },
   });
 
@@ -422,25 +402,34 @@ function listar_marcas(num, pag, caso) {
     success: function (response) {
       console.log(response);
       if (response.status == 1) {
-        $("#imagenes_promocion_marcas").html(response.contehtml);
-      } else {
+        var $slider = $("#imagenes_promocion_marcas");
+        if ($slider.hasClass("owl-loaded")) {
+          $slider.trigger("destroy.owl.carousel").removeClass("owl-loaded owl-drag");
+        }
+        $slider.html(response.contehtml);
+        $slider.owlCarousel({
+          loop: true,
+          margin: 10,
+          dots: false,
+          nav: true,
+          navText: [
+            "<span class='fa fa-angle-left'></span>",
+            "<span class='fa fa-angle-right'></span>",
+          ],
+          smartSpeed: 600,
+          autoplay: true,
+          autoplayHoverPause: true,
+          responsive: {
+            0:   { items: 2 },
+            480: { items: 3 },
+            768: { items: 4 },
+            992: { items: 5 },
+          },
+        });
       }
     },
     beforeSend: function () {
-      console.log("Esperando respuesta......");
-    },
-  });
-
-  $.ajax({
-    type: "POST",
-    url: "./main/php/paginacionmarca.php",
-    data: parametros,
-    dataType: "json",
-    beforeSend: function (objeto) {
-      $("#pagina_imagenes_promocion_marca").html("");
-    },
-    success: function (datos) {
-      $("#pagina_imagenes_promocion_marca").html(datos.contehtml);
+      console.log("Esperando respuesta marcas......");
     },
   });
 }
@@ -572,6 +561,7 @@ function ver_productos_marca(id) {
 // }
 
 function iniciar_carrusel() {
+  // TODO: cambiar dominio si existe carrusel
   var parametros = {
     subdominio: "aswan",
   };

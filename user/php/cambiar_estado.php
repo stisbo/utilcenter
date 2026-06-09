@@ -93,8 +93,8 @@ if (isset($_POST['id']) && isset($_POST['estado']) > 0) {
                 $mail->Port       = 2525;
 
                 //Recipients
-                $mail->setFrom($row4[0]->emailRemitente, 'Aswan');
-                // $mail->setFrom('notificacion@superaswan.com', 'Aswan');
+                $mail->setFrom($row4[0]->emailRemitente, 'Util Center');
+                
                 $mail->addAddress($row4[0]->email, '');     //Add a recipient
 
                 //Content

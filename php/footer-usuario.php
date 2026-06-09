@@ -54,6 +54,6 @@ echo '<div class="container-fluid footerfondo">
 
 </div>
 <!--<div style="width:100%;height:45px;display:flex;justify-content:center;background-color:var(--secondary);">
-    <p style="color:white;line-height:45px;"> Copyright &copy; ASWAN S.R.L. '.date('Y').'</p>
+    <p style="color:white;line-height:45px;"> Copyright &copy; UTIL CENTER S.R.L. '.date('Y').'</p>
 </div>-->';
 ?>

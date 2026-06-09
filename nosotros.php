@@ -18,8 +18,8 @@ if (sizeof($contenido_ver) == 0) {
 
 <head>
     <meta charset="UTF-8">
-    <meta name="description" content="Aswan">
-    <meta name="keywords" content="Aswan, html">
+    <meta name="description" content="Utilcenter">
+    <meta name="keywords" content="Utilcenter, html">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <title>Nosotros</title>
@@ -88,10 +88,10 @@ if (sizeof($contenido_ver) == 0) {
                         </div>
                         <div class="col-lg-12">
                             <div class="contexto_nosotros espaciado">
-                                <span>Aswan nació en el Departamento de La Paz, Bolivia, como expresión del sueño de los accionistas por ofrecer a los consumidores una variedad de productos a un buen precio, afianzando la vocación de servicio.<br><br>
-                                    Dicho sueño se hizo realidad a partir del 1ro de julio de 2017, con la inauguración de la primera sucursal ASWAN en la Calle Raul Salmon y a partir de ahí con una política de reinversión permanente, la empresa logro una importante evolución, ampliando el surtido de productos, sucursales y el alcance de las entregas.<br><br>
-                                    En los últimos años ASWAN ha realizado inversiones en tecnología, implementando nuevos canales de venta como el E- Commerce, implementación de métodos alternos de pago, infraestructura, capacitación, mejoramiento de los sistemas de trabajo y otros, lo que ha permitió una evolución significativa.<br><br>
-                                    Hoy Aswan Cumple 6 años en funcionamiento, manteniendo la vocación de servicio, respeto y compromiso hacia sus consumidores, con una política empresarial de reinversión y expansión permanente, reforzando la calidad, innovación, profesionalismo, integración, compromiso, ética y vocación de servicio que fue la principal característica de un inicio.
+                                <span>Util Center nació en el Departamento de La Paz, Bolivia, como expresión del sueño de los accionistas por ofrecer a los consumidores una variedad de productos a un buen precio, afianzando la vocación de servicio.<br><br>
+                                    Dicho sueño se hizo realidad a partir del 1ro de julio de 2017, con la inauguración de la primera sucursal Util Center en la Calle Raul Salmon y a partir de ahí con una política de reinversión permanente, la empresa logro una importante evolución, ampliando el surtido de productos, sucursales y el alcance de las entregas.<br><br>
+                                    En los últimos años UTIL CENTER ha realizado inversiones en tecnología, implementando nuevos canales de venta como el E- Commerce, implementación de métodos alternos de pago, infraestructura, capacitación, mejoramiento de los sistemas de trabajo y otros, lo que ha permitió una evolución significativa.<br><br>
+                                    Hoy Util Center Cumple 6 años en funcionamiento, manteniendo la vocación de servicio, respeto y compromiso hacia sus consumidores, con una política empresarial de reinversión y expansión permanente, reforzando la calidad, innovación, profesionalismo, integración, compromiso, ética y vocación de servicio que fue la principal característica de un inicio.
                                 </span>
                             </div>
                         </div>

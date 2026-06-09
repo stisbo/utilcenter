@@ -17,8 +17,8 @@ include_once "conexion2.php";
 <html lang="zxx">
 <head>
     <meta charset="UTF-8">
-    <meta name="description" content="Aswan">
-    <meta name="keywords" content="Aswan, html">
+    <meta name="description" content="Util center">
+    <meta name="keywords" content="Util center, html">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <title>Trabaja con nosotros</title>

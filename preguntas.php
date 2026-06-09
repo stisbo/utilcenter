@@ -18,8 +18,8 @@ if (sizeof($contenido_ver) == 0) {
 
 <head>
     <meta charset="UTF-8">
-    <meta name="description" content="Aswan">
-    <meta name="keywords" content="Aswan, html">
+    <meta name="description" content="Utilcenter">
+    <meta name="keywords" content="Utilcenter, html, utiles, tecnologia, manualidades, bazar">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <title>Contactos</title>
@@ -169,7 +169,7 @@ if (sizeof($contenido_ver) == 0) {
                 </div>
                 <div id="collapse6" class="collapse" aria-labelledby="headingThree" data-parent="#accordion">
                     <div class="card-body">
-                        Si, comprando en ASWAN, podrás recibir tu pedido en cualquier del parte del país.
+                        Si, comprando en Util Center, podrás recibir tu pedido en cualquier del parte del país.
                     </div>
                 </div>
             </div>
@@ -184,7 +184,7 @@ if (sizeof($contenido_ver) == 0) {
                 </div>
                 <div id="collapse7" class="collapse" aria-labelledby="headingThree" data-parent="#accordion">
                     <div class="card-body">
-                        La mayoría de los productos que se publican en el sitio web de aswan, se encuentran disponibles en las tiendas, previa confirmación de stock.
+                        La mayoría de los productos que se publican en el sitio web de util center, se encuentran disponibles en las tiendas, previa confirmación de stock.
                     </div>
                 </div>
             </div>
@@ -199,7 +199,7 @@ if (sizeof($contenido_ver) == 0) {
                 </div>
                 <div id="collapse8" class="collapse" aria-labelledby="headingThree" data-parent="#accordion">
                     <div class="card-body">
-                        Para devoluciones o cambios de productos adquiridos en el sitio web de aswan, se deberá iniciar el proceso, reportando el inconveniente a nuestro servicio de atención al cliente soporte@superaswan.com
+                        Para devoluciones o cambios de productos adquiridos en el sitio web de util center, se deberá iniciar el proceso, reportando el inconveniente a nuestro servicio de atención al cliente suporte@utilcenter.com
                     </div>
                 </div>
             </div>

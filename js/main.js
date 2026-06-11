@@ -346,7 +346,6 @@ function listar_productos(num, pag, ord) {
               '</div>' +
               '<div class="oferta-item__info">' +
                 '<p class="oferta-item__nombre">' + p.nombreComercial + '</p>' +
-                '<p class="oferta-item__precio">Bs. ' + precio + '</p>' +
               '</div>' +
             '</div>'
           );

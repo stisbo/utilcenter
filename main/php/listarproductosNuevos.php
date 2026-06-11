@@ -58,13 +58,7 @@ if (isset($_POST['num'])) {
                                         </div>
                                         <div class="row">
                                             <div class="col-sm-12">
-                                                <output class="altura_texto"><b>' . $nombre . '</b></output>';
-        if ($precioU1 < 1 && $tipoVenta == "JERARQUIAS") {
-            $costo = " Bs. " . round(floatval($pre_cajape01), 2);
-        } else {
-            $costo = " Bs. " . round(floatval($precioU1), 2);
-        }
-        $contehtml .= '<br><output>' . $costo . '</output>
+                                                <output class="altura_texto"><b>' . $nombre . '</b></output>
                                             </div>
                                         </div>
                                     </div>

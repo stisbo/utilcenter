@@ -79,6 +79,34 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   });
 
+  /* --- Alternar barra de búsqueda en Mobile --- */
+  var toggleSearchBtn = document.getElementById('toggle-search-mobile');
+  var searchForm = document.getElementById('formBuscador');
+
+  if (toggleSearchBtn && searchForm) {
+    toggleSearchBtn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      searchForm.classList.toggle('activo');
+      if (searchForm.classList.contains('activo')) {
+        var inputSearch = searchForm.querySelector('#search');
+        if (inputSearch) inputSearch.focus();
+      }
+    });
+  }
+
+  /* --- Cerrar el buscador al hacer clic fuera del mismo --- */
+  document.addEventListener('click', function (e) {
+    if (window.innerWidth <= 980) {
+      if (searchForm && searchForm.classList.contains('activo')) {
+        var clickInsideSearch = searchForm.contains(e.target);
+        var clickInsideToggle = toggleSearchBtn && toggleSearchBtn.contains(e.target);
+        if (!clickInsideSearch && !clickInsideToggle) {
+          searchForm.classList.remove('activo');
+        }
+      }
+    }
+  });
+
 });
 
 /* --- Función cerrar sesión --- */

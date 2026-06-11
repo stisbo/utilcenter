@@ -155,7 +155,8 @@ nav.navAswan {
 }
 
 /* Ocultar botones de móvil en desktop */
-.menu-btn-mobile {
+.menu-btn-mobile,
+.nav-search-toggle {
   display: none !important;
 }
 
@@ -309,18 +310,109 @@ nav.navAswan {
   }
 
   .nav-aswan-layout {
-    padding: 0 0.75rem;
-    gap: 0.4rem;
-    min-height: 56px;
+    flex-wrap: wrap !important;
+    padding: 8px 12px !important;
+    gap: 8px 4px !important;
+    min-height: auto !important;
+  }
+
+  .btn-categorias {
+    display: flex !important;
+    order: 1;
+    background: transparent !important;
+    border: none !important;
+    padding: 6px !important;
+    font-size: 22px !important;
+    color: #fff !important;
+    box-shadow: none !important;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .categorias-text {
+    display: none !important;
+  }
+
+  .nav-logo-area {
+    order: 2;
+    flex: 1 1 auto;
+    display: flex !important;
+    align-items: center;
+    gap: 8px;
+    overflow: hidden;
+    max-width: calc(100% - 140px);
+  }
+
+  .nav-logo-area img {
+    width: 90px !important;
+    height: auto;
+  }
+
+  .nav-logo-area div {
+    max-width: 38vw !important;
+  }
+
+  .nav-right-area {
+    order: 3;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+  }
+
+  #inicio_sesion_texto {
+    display: none !important;
+  }
+
+  #inicio_sesion {
+    display: inline-block !important;
+    font-size: 20px !important;
+    padding: 4px !important;
+    color: #fff !important;
+  }
+
+  #boton_listado {
+    display: inline-block !important;
+    font-size: 20px !important;
+    padding: 4px !important;
+    color: #fff !important;
+  }
+
+  .nav-cart-link {
+    font-size: 20px !important;
+    padding: 4px !important;
+    color: #fff !important;
+  }
+
+  .mis-compras-text {
+    display: none !important;
+  }
+
+  .nav-search-toggle {
+    display: block !important;
+    background: transparent !important;
+    border: none !important;
+    font-size: 20px !important;
+    padding: 6px !important;
+    color: #fff !important;
+    align-self: center;
   }
 
   .nav-search-form {
-    max-width: none;
+    display: none !important;
   }
 
-  .mis-compras-text,
-  .btn-categorias {
-    display: none !important;
+  .nav-search-form.activo {
+    display: flex !important;
+    position: absolute !important;
+    top: 56px !important;
+    left: 0 !important;
+    right: 0 !important;
+    width: 100% !important;
+    background-color: var(--main-color) !important;
+    padding: 8px 16px !important;
+    box-shadow: 0 6px 10px rgba(0, 0, 0, 0.15) !important;
+    z-index: 1010 !important;
   }
 
   .menu-btn-mobile {
@@ -344,6 +436,25 @@ nav.navAswan {
     display: none;
   }
 
+  /* Botón interactivo para oscurecer el fondo */
+  .menu-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.6);
+    z-index: 1999;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+  }
+
+  #menu-btn:checked ~ .menu-overlay {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
   /* Botones del side panel */
   .wrapper .btn {
     color: #fff;
@@ -354,8 +465,9 @@ nav.navAswan {
 
   .wrapper .btn.close-btn {
     position: absolute;
-    right: 25px;
+    right: 20px;
     top: 15px;
+    z-index: 2010;
   }
 
   /* Deslizamiento del panel lateral */
@@ -367,38 +479,60 @@ nav.navAswan {
     position: fixed;
     height: 100vh;
     width: 100%;
-    max-width: 320px;
+    max-width: 290px;
     top: 0;
     left: -100%;
-    background: #242526;
+    background: #16161a;
     display: block;
-    padding: 50px 10px;
-    line-height: 50px;
+    padding: 60px 10px 30px 10px;
+    line-height: 45px;
     overflow-y: auto;
-    box-shadow: 0px 15px 15px rgba(0, 0, 0, 0.18);
-    transition: all 0.3s ease;
+    box-shadow: 5px 0 15px rgba(0, 0, 0, 0.35);
+    transition: left 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     z-index: 2000;
   }
 
   /* Items de categoría vertical en mobile */
   .nav-links li {
     list-style: none;
-    margin: 15px 10px;
+    margin: 12px 6px;
   }
 
   .nav-links .mobile-item {
-    display: block;
+    display: flex !important;
+    justify-content: space-between;
+    align-items: center;
     color: #f2f2f2;
-    font-size: 18px;
+    font-size: 16px;
     font-weight: 500;
-    padding-left: 20px;
+    padding: 0 15px;
     cursor: pointer;
     border-radius: 5px;
-    line-height: 40px;
+    line-height: 42px;
+    transition: background 0.2s ease, color 0.2s ease;
+  }
+
+  .nav-links .mobile-item::after {
+    content: "\f107";
+    font-family: "FontAwesome";
+    font-size: 14px;
+    color: #a0aec0;
+    transition: transform 0.3s ease;
+  }
+
+  #dm_arte:checked ~ .mobile-item::after,
+  #dm_bazar:checked ~ .mobile-item::after,
+  #dm_manualidades:checked ~ .mobile-item::after,
+  #dm_papeleria:checked ~ .mobile-item::after,
+  #dm_tecnologia:checked ~ .mobile-item::after,
+  #dm_utiles:checked ~ .mobile-item::after {
+    transform: rotate(180deg);
+    color: #fff;
   }
 
   .nav-links .mobile-item:hover {
-    background: #3A3B3C;
+    background: #272730;
+    color: #fff;
   }
 
   /* Mega-box mobile es acordeón colapsable */
@@ -422,21 +556,22 @@ nav.navAswan {
 
   /* Contenedor del acordeón */
   .mega-box .content {
-    background: #3A3B3C !important;
-    padding: 10px 10px 10px 20px !important;
+    background: #212128 !important;
+    padding: 10px 10px 10px 15px !important;
     display: flex;
     flex-direction: column;
-    gap: 15px;
+    gap: 12px;
   }
 
   /* Tarjetas del acordeón */
   .mega-box .content .row {
     width: 100% !important;
-    background: #2d2e2f !important;
+    background: #2a2a35 !important;
     padding: 10px !important;
     border-radius: 6px !important;
     display: flex;
     flex-direction: column;
+    border: 1px solid #32323e;
   }
 
   /* Encabezados en mobile */
@@ -465,7 +600,7 @@ nav.navAswan {
 
   /* Enlaces de familia en mobile */
   .mega-box .content .row .mega-links li a {
-    color: #d9d9d9 !important;
+    color: #c5c5d3 !important;
     font-size: 0.85rem !important;
     padding: 4px 0 !important;
     display: block !important;
@@ -477,9 +612,9 @@ nav.navAswan {
   }
 
   #contenedor_carrusel {
-    margin-top: 56px;
+    margin-top: 60px !important;
   }
   .cont-ajuste-menu {
-    margin-top: 56px;
+    margin-top: 60px !important;
   }
 }

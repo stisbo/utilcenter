@@ -85,7 +85,6 @@
     border: 2px solid var(--main-color);
     font-size: 1rem;
     font-weight: 700;
-    text-transform: uppercase;
     letter-spacing: 1px;
     padding: 10px 28px;
     border-radius: 4px;
@@ -292,4 +291,21 @@
         border-top: 1px solid #e0e0e0;
         border-bottom: none;
     }
+}
+
+.container-tutorial {
+    text-align: center;
+    margin-top: 30px;
+}
+
+h2.banner-title {
+    display: inline-block;
+    font-size: 2rem;
+    font-weight: 700;
+    color: #111;
+    position: relative;
+}
+
+.container-tutorial h2 {
+  margin-bottom: 8px;
 }

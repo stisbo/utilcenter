@@ -10,6 +10,24 @@ function compararPorCantidad($a, $b) {
   return ($countA < $countB) ? -1 : 1;
 }
 
+function obtenerHTMLSesion() {
+  return '
+  <a href="./user/login/index.php" class="btn btn-sm nav-login-text" id="inicio_sesion_texto">Inicio sesion</a>
+
+  <div class="nav-item dropdown" id="boton_listado">
+      <a class="nav-link dropdown-toggle nav-user-icon" href="#" id="navbarDropdownMenuLink" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+          <i class="fa fa-user-circle" style="color:white"></i>
+      </a>
+      <div class="dropdown-menu dropdown-menu-right" aria-labelledby="navbarDropdownMenuLink">
+          <a class="dropdown-item" href="./user/comprasRealizadas.php">Mis compras</a>
+          <a class="dropdown-item" onclick="cerra_session()" style="cursor: pointer;">Cerrar sesión</a>
+      </div>
+  </div>
+
+  <a href="./user/login/index.php" class="btn btn-sm" id="inicio_sesion"><i class="fa fa-user-circle" style="color:white"></i></a>
+  ';
+}
+
 $nuevoSQL = "SELECT DISTINCT tp.idLinea, tp.grupo as idGrupo, tg.grupo, tp.familia as idFamilia, tf.familia
 FROM tblProductos as tp
 INNER JOIN tblGrupo as tg
@@ -145,19 +163,10 @@ echo '
 
   <!-- Zona derecha -->
   <div class="nav-right-area">
-    <a href="./user/login/index.php" class="btn btn-sm nav-login-text" id="inicio_sesion_texto">Inicio sesion</a>
-
-    <div class="nav-item dropdown" id="boton_listado">
-        <a class="nav-link dropdown-toggle nav-user-icon" href="#" id="navbarDropdownMenuLink" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-            <i class="fa fa-user-circle" style="color:white"></i>
-        </a>
-        <div class="dropdown-menu dropdown-menu-right" aria-labelledby="navbarDropdownMenuLink">
-            <a class="dropdown-item" href="./user/comprasRealizadas.php">Mis compras</a>
-            <a class="dropdown-item" onclick="cerra_session()" style="cursor: pointer;">Cerrar sesión</a>
-        </div>
-    </div>
-
-    <a href="./user/login/index.php" class="btn btn-sm" id="inicio_sesion"><i class="fa fa-user-circle" style="color:white"></i></a>
+    <button class="btn btn-sm nav-search-toggle" id="toggle-search-mobile" type="button">
+      <i class="fa fa-search" style="color:white"></i>
+    </button>
+    '.obtenerHTMLSesion().'
 
     <a href="./shoping-cart.php" class="nav-cart-link">
       <span class="mis-compras-text">Mis compras</span>
@@ -180,6 +189,7 @@ echo '
     <div class="wrapper">
       <input type="radio" name="slider" id="menu-btn">
       <input type="radio" name="slider" id="close-btn">
+      <label for="close-btn" class="menu-overlay"></label>
       <ul class="nav-links">
         <label for="close-btn" class="btn close-btn"><i class="fa fa-times"></i></label>
 

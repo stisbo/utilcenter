@@ -52,7 +52,6 @@ if (isset($_POST['num'])) {
     </div>
     <div class="oferta-item__info">
         <p class="oferta-item__nombre">{$nombre}</p>
-        <p class="oferta-item__precio">Bs. {$precioFmt}</p>
     </div>
 </div>
 HTML;

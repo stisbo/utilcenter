@@ -58,6 +58,12 @@ if($method == "OPTIONS") {
             cursor:pointer;
         }
     </style>
+    <script src="js/jquery-3.3.1.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.11.0/umd/popper.min.js" ></script>
+    <script src="js/bootstrap.min.js"></script>
+    <script src="js/jquery.nice-select.min.js"></script>
+    <script src="js/jquery-ui.min.js"></script>
+    <script src="js/jquery.slicknav.js"></script>
 </head>
 
 <body>
@@ -87,11 +93,19 @@ if($method == "OPTIONS") {
     <div class="container-fluid text-center" style="padding-left: 0px;padding-right: 0px; background-color: var(--grey);" id="contenedor_carrusel">
         <img class="img-responsive" src="./img/main-banner.png" style="object-fit: cover;object-position: center;object-view-box: inset(40px 0px 40px 0px);" >  
     </div>
-    
-    <br>
-    <br>
-    <br>
 
+    <div class="container container-tutorial">
+        <h2 class="banner-title">¿Cómo comprar?</h2>
+        <div>
+            <img src="./img/banner/banner-tutorial.svg" alt="Banner tutorial" />
+        </div>
+    </div>
+    
+<br>
+    <!-- BANNER CATEGORÍAS -->
+     <div class="container">
+         <?php include_once "./php/components/banner-categories.php" ?>
+     </div>
 <br>
     <!-- OFERTAS: panel fijo + carrusel -->
     <div class="container ofertas-section">
@@ -99,7 +113,7 @@ if($method == "OPTIONS") {
             <!-- Columna izquierda: titulo + boton fijo -->
             <div class="col-12 col-sm-3 col-md-2 ofertas-lateral">
                 <div class="ofertas-lateral-inner">
-                    <h2 class="ofertas-titulo">Ofertas</h2>
+                    <h2 class="banner-title">Ofertas</h2>
                     <a onclick="lista_prodcutos_busqueda(2)" class="ofertas-btn-vermas">Ver más</a>
                 </div>
             </div>
@@ -120,7 +134,7 @@ if($method == "OPTIONS") {
             <!-- Columna izquierda: titulo + boton fijo -->
             <div class="col-12 col-sm-3 col-md-2 ofertas-lateral">
                 <div class="ofertas-lateral-inner">
-                    <h2 class="ofertas-titulo">Nuevos</h2>
+                    <h2 class="banner-title">Nuevos</h2>
                     <a onclick="lista_prodcutos_busqueda(5)" class="ofertas-btn-vermas">Ver más</a>
                 </div>
             </div>
@@ -132,7 +146,7 @@ if($method == "OPTIONS") {
             </div>
         </div>
     </div>
-    <br><br><br><br>
+    <br>
 
 
     <!-- MARCAS: carrusel izquierda + panel fijo derecha -->
@@ -147,7 +161,7 @@ if($method == "OPTIONS") {
             <!-- Columna derecha: titulo + boton fijo -->
             <div class="col-12 col-sm-3 col-md-2 ofertas-lateral ofertas-lateral--right">
                 <div class="ofertas-lateral-inner">
-                    <h2 class="ofertas-titulo">Marcas</h2>
+                    <h2 class="banner-title">Marcas</h2>
                     <a href="vermasmarcas.php" class="ofertas-btn-vermas">Ver más</a>
                 </div>
             </div>
@@ -156,35 +170,6 @@ if($method == "OPTIONS") {
     <br>
     <br>
     <br>
-
-
-    <!-- <div class="banner">
-        <div class="container">
-            <div class="row">
-                <div class="col-lg-12 col-md-12 col-sm-12" style="background-color: #FFFFFF;">
-                
-                    <div class="text-center">
-                        <img class="img-responsive" src="https://webinventario.com/ecom_img/banner_principal/heading-bg-01.jpg<?php echo '?t='.$time;?>" alt="">
-                    </div>
-                </div>
-            
-               
-            </div>
-            <br>
-
-            <div class="row">
-                <div class="col-lg-12 col-md-12 col-sm-12" style="background-color: #FFFFFF;">
-                
-                    <div class="text-center">
-                        <img class="img-responsive" src="https://webinventario.com/ecom_img/banner_principal/heading-bg-02.jpg<?php echo '?t='.$time;?>" alt="">
-                    </div>
-                </div>
-            
-               
-            </div>
-        </div>
-    </div> -->
-    <br><br><br>
 
 
     <?php
@@ -198,12 +183,6 @@ if($method == "OPTIONS") {
 
     <!-- Js Plugins -->
     
-    <script src="js/jquery-3.3.1.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.11.0/umd/popper.min.js" ></script>
-    <script src="js/bootstrap.min.js"></script>
-    <script src="js/jquery.nice-select.min.js"></script>
-    <script src="js/jquery-ui.min.js"></script>
-    <script src="js/jquery.slicknav.js"></script>
     <script src="js/mixitup.min.js"></script>
     <script type="text/javascript" language="javascript" src="js/sweetalert.min.js"></script>
     <script src="main/js/main-service.js"></script>
@@ -223,6 +202,27 @@ if($method == "OPTIONS") {
             listar_productos(6,0,1);
             listar_marcas(8,0,0);
             iniciar_carrusel();
+
+            // Slider de categorías
+            $("#categorias-slider").owlCarousel({
+                loop: true,
+                margin: 10,
+                dots: false,
+                nav: true,
+                navText: [
+                    "<span class='fa fa-angle-left'></span>",
+                    "<span class='fa fa-angle-right'></span>"
+                ],
+                smartSpeed: 600,
+                autoplay: false,
+                responsive: {
+                    0:   { items: 2 },
+                    480: { items: 3 },
+                    768: { items: 4 },
+                    992: { items: 5 },
+                    1200: { items: 6 }
+                }
+            });
 
             // Toggle expanded class for altura_texto
             $(document).on('click', '.altura_texto', function (e) {

@@ -1782,9 +1782,46 @@ ol {
 }
 
 .selectpagi {
-	background: var(--gray);
-	border-color: var(--gray);
+	background: var(--main-color);
+	border-color: var(--main-color);
 	color: #ffffff;
+	font-weight: bold;
+}
+
+/* Estilos de paginación - botones de números */
+.padre .btn-sm {
+	min-width: 36px;
+	padding: 5px 10px;
+	font-size: 14px;
+	border-radius: 4px;
+	transition: all 0.3s ease;
+}
+
+.padre .btn-default {
+	background-color: #f0f0f0;
+	border-color: #ccc;
+	color: #555;
+}
+
+.padre .btn-default:hover {
+	background-color: var(--main-color);
+	border-color: var(--main-color);
+	color: #fff;
+}
+
+.padre .selectpagi:hover {
+	background-color: #b71c1c;
+	border-color: #b71c1c;
+}
+
+.padre .btn-main {
+	min-width: auto;
+}
+
+.padre .btn-main:hover {
+	background-color: #b71c1c;
+	border-color: #b71c1c;
+	color: #fff;
 }
 
 .product__pagination a,

@@ -38,7 +38,7 @@ include_once "conexion2.php";
     <link rel="stylesheet" href="css/owl.carousel.min.css" type="text/css">
     <link rel="stylesheet" href="css/slicknav.min.css" type="text/css">
     <link rel="stylesheet" href="css/style.css" type="text/css">
-    <link rel="stylesheet" href="main/css/mystyle.css" type="text/css">
+    <link rel="stylesheet" href="main/css/mystyle.css?v=<?php echo $version?>" type="text/css">
     <link rel="stylesheet" href="css/usuario.css" type="text/css">
     <link rel="stylesheet" href="css/megaMenu.css">
 </head>
@@ -94,7 +94,7 @@ include_once "conexion2.php";
     <script src="main/js/main-service.js"></script>
     <!-- <script src="main/js/prueba.js"></script> -->
     <script src="js/owl.carousel.min.js"></script>
-    <script src="js/main.js"></script>
+    <script src="js/main.js?v=<?php echo $version?>"></script>
     <script src="js/buscarGlobal.js"></script>
 
     <script src="js/megaMenu.js"></script>

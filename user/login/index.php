@@ -21,12 +21,12 @@
 	<div class="limiter">
 		<div class="container-login100">
 			<div class="wrap-login100">
+				<div class="login100-header">
+					<a href="./index.php"><img src="../../img/logo-horizontal-blanco.png" alt="UtilCenter" width="200" height="50"></a>
+				</div>
 				<form class="login100-form validate-form">
 					<span class="login100-form-title p-b-26">
 						Bienvenido
-					</span>
-					<span class="login100-form-title p-b-48">
-						<a href="./index.php"><img src="../../img/logob.png" alt="" width="109" height="35"></a>
 					</span>
 					<div class="wrap-input100 validate-input">
 						<input class="input100" type="email" name="email" id="email">

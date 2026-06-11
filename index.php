@@ -97,7 +97,7 @@ if($method == "OPTIONS") {
     <div class="container container-tutorial">
         <h2 class="banner-title">¿Cómo comprar?</h2>
         <div>
-            <img src="./img/banner/banner-tutorial.svg" alt="Banner tutorial" />
+            <img src="./img/banner/banner-tutorial.png" alt="Banner tutorial" />
         </div>
     </div>
     

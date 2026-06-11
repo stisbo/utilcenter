@@ -309,3 +309,11 @@ h2.banner-title {
 .container-tutorial h2 {
   margin-bottom: 8px;
 }
+
+/* Cuadrícula de marcas en vermasmarcas.php */
+.marcasfondo #imagenes_promocion_marcas {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 20px;
+    padding: 15px 0;
+}

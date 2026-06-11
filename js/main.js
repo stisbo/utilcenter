@@ -406,31 +406,48 @@ function listar_marcas(num, pag, caso) {
           $slider.trigger("destroy.owl.carousel").removeClass("owl-loaded owl-drag");
         }
         $slider.html(response.contehtml);
-        $slider.owlCarousel({
-          loop: true,
-          margin: 10,
-          dots: false,
-          nav: true,
-          navText: [
-            "<span class='fa fa-angle-left'></span>",
-            "<span class='fa fa-angle-right'></span>",
-          ],
-          smartSpeed: 600,
-          autoplay: true,
-          autoplayHoverPause: true,
-          responsive: {
-            0:   { items: 2 },
-            480: { items: 3 },
-            768: { items: 4 },
-            992: { items: 5 },
-          },
-        });
+        if (caso == 0) {
+          $slider.owlCarousel({
+            loop: true,
+            margin: 10,
+            dots: false,
+            nav: true,
+            navText: [
+              "<span class='fa fa-angle-left'></span>",
+              "<span class='fa fa-angle-right'></span>",
+            ],
+            smartSpeed: 600,
+            autoplay: true,
+            autoplayHoverPause: true,
+            responsive: {
+              0:   { items: 2 },
+              480: { items: 3 },
+              768: { items: 4 },
+              992: { items: 5 },
+            },
+          });
+        }
       }
     },
     beforeSend: function () {
       console.log("Esperando respuesta marcas......");
     },
   });
+
+  if (caso == 1) {
+    $.ajax({
+      type: "POST",
+      url: "./main/php/paginacionmarca.php",
+      data: parametros,
+      dataType: "json",
+      beforeSend: function (objeto) {
+        $("#pagina_imagenes_promocion_marca").html("");
+      },
+      success: function (datos) {
+        $("#pagina_imagenes_promocion_marca").html(datos.contehtml);
+      },
+    });
+  }
 }
 
 function listar_nuevos(num, pag, caso) {

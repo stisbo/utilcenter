@@ -1,4 +1,16 @@
 /*//////////////////////////////////////////////////////////////////
+[ VARIABLES DEL SISTEMA ]*/
+
+:root {
+  --main-color: rgb(255, 0, 0);
+  --dark-color: rgb(0, 0, 0);
+  --gray: #acacac;
+  --accent-color: #FCE300;
+  --white: #ffffff;
+  --light-bg: #f8f9fa;
+}
+
+/*//////////////////////////////////////////////////////////////////
 [ FONT ]*/
 
 @font-face {
@@ -44,7 +56,7 @@ a {
   font-family: Poppins-Regular;
   font-size: 14px;
   line-height: 1.7;
-  color: #666666;
+  color: var(--main-color);
   margin: 0px;
   transition: all 0.4s;
   -webkit-transition: all 0.4s;
@@ -58,11 +70,7 @@ a:focus {
 
 a:hover {
   text-decoration: none;
-  color: #6a7dfe;
-  color: -webkit-linear-gradient(left, #21d4fd, #b721ff);
-  color: -o-linear-gradient(left, #21d4fd, #b721ff);
-  color: -moz-linear-gradient(left, #21d4fd, #b721ff);
-  color: linear-gradient(left, #21d4fd, #b721ff);
+  color: #cc0000;
 }
 
 /*---------------------------------------------*/
@@ -82,13 +90,6 @@ p {
   color: #666666;
   margin: 0px;
 }
-
-ul,
-li {
-  margin: 0px;
-  list-style-type: none;
-}
-
 
 /*---------------------------------------------*/
 input {
@@ -198,8 +199,12 @@ iframe {
 .txt2 {
   font-family: Poppins-Regular;
   font-size: 13px;
-  color: #333333;
+  color: var(--main-color);
   line-height: 1.5;
+}
+
+.txt2:hover {
+  color: #cc0000;
 }
 
 /*//////////////////////////////////////////////////////////////////
@@ -222,21 +227,27 @@ iframe {
   justify-content: center;
   align-items: center;
   padding: 15px;
-  background: #f2f2f2;
+  background: var(--dark-color);
+  background: linear-gradient(135deg, var(--dark-color) 0%, #1a1a1a 100%);
 }
 
 .wrap-login100 {
   width: 490px;
-  background: #f8f9fa;
-  border-radius: 10px;
+  background: var(--white);
+  border-radius: 12px;
   overflow: hidden;
-  padding: 77px 55px 33px 55px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+}
 
-  box-shadow: 0 5px 10px 0px rgba(0, 0, 0, 0.1);
-  -moz-box-shadow: 0 5px 10px 0px rgba(0, 0, 0, 0.1);
-  -webkit-box-shadow: 0 5px 10px 0px rgba(0, 0, 0, 0.1);
-  -o-box-shadow: 0 5px 10px 0px rgba(0, 0, 0, 0.1);
-  -ms-box-shadow: 0 5px 10px 0px rgba(0, 0, 0, 0.1);
+.login100-header {
+  background: var(--main-color);
+  padding: 30px 55px;
+  text-align: center;
+}
+
+.login100-header img {
+  max-height: 50px;
+  width: auto;
 }
 
 .wrap-login100-registro {
@@ -259,13 +270,14 @@ iframe {
 
 .login100-form {
   width: 100%;
+  padding: 40px 55px 33px 55px;
 }
 
 .login100-form-title {
   display: block;
   font-family: Poppins-Bold;
   font-size: 30px;
-  color: #333333;
+  color: var(--dark-color);
   line-height: 1.2;
   text-align: center;
 }
@@ -280,14 +292,14 @@ iframe {
 .wrap-input100 {
   width: 100%;
   position: relative;
-  border-bottom: 2px solid #adadad;
+  border-bottom: 2px solid var(--gray);
   margin-bottom: 37px;
 }
 
 .input100 {
   font-family: Poppins-Regular;
   font-size: 15px;
-  color: #555555;
+  color: var(--dark-color);
   line-height: 1.2;
 
   display: block;
@@ -322,11 +334,7 @@ iframe {
   -moz-transition: all 0.4s;
   transition: all 0.4s;
 
-  background: #6a7dfe;
-  background: -webkit-linear-gradient(left, #21d4fd, #b721ff);
-  background: -o-linear-gradient(left, #21d4fd, #b721ff);
-  background: -moz-linear-gradient(left, #21d4fd, #b721ff);
-  background: linear-gradient(left, #21d4fd, #b721ff);
+  background: var(--main-color);
 }
 
 .focus-input100::after {
@@ -389,19 +397,11 @@ iframe {
 }
 
 .btn-show-pass:hover {
-  color: #6a7dfe;
-  color: -webkit-linear-gradient(left, #21d4fd, #b721ff);
-  color: -o-linear-gradient(left, #21d4fd, #b721ff);
-  color: -moz-linear-gradient(left, #21d4fd, #b721ff);
-  color: linear-gradient(left, #21d4fd, #b721ff);
+  color: var(--main-color);
 }
 
 .btn-show-pass.active {
-  color: #6a7dfe;
-  color: -webkit-linear-gradient(left, #21d4fd, #b721ff);
-  color: -o-linear-gradient(left, #21d4fd, #b721ff);
-  color: -moz-linear-gradient(left, #21d4fd, #b721ff);
-  color: linear-gradient(left, #21d4fd, #b721ff);
+  color: var(--main-color);
 }
 
 
@@ -434,11 +434,7 @@ iframe {
   z-index: -1;
   width: 300%;
   height: 100%;
-  background: #a64bf4;
-  background: -webkit-linear-gradient(right, #a030d8, #6d099b, #21d4fd, #8322af);
-  background: -o-linear-gradient(right, #a030d8, #740ea3, #21d4fd, #8017b1);
-  background: -moz-linear-gradient(right, #a030d8, #9513d1, #21d4fd, #781ba3);
-  background: linear-gradient(right, #a030d8, #7f0fb3, #21d4fd, #6c1992);
+  background: var(--main-color);
   top: 0;
   left: -100%;
 
@@ -451,7 +447,7 @@ iframe {
 .login100-form-btn {
   font-family: Poppins-Medium;
   font-size: 15px;
-  color: #fff;
+  color: var(--white);
   line-height: 1.2;
   text-transform: uppercase;
 
@@ -465,6 +461,12 @@ iframe {
   padding: 0 20px;
   width: 100%;
   height: 50px;
+  background: var(--main-color);
+  border-radius: 25px;
+}
+
+.login100-form-btn:hover {
+  background: #cc0000;
 }
 
 .wrap-login100-form-btn:hover .login100-form-bgbtn {
@@ -477,7 +479,13 @@ iframe {
 
 @media (max-width: 576px) {
   .wrap-login100 {
-    padding: 77px 15px 33px 15px;
+    width: 95%;
+  }
+  .login100-header {
+    padding: 25px 20px;
+  }
+  .login100-form {
+    padding: 30px 20px 25px 20px;
   }
 }
 
@@ -512,7 +520,7 @@ iframe {
   margin-top: 5px;
 
   font-family: Poppins-Regular;
-  color: #c80000;
+  color: var(--main-color);
   font-size: 13px;
   line-height: 1.4;
   text-align: left;
@@ -530,7 +538,7 @@ iframe {
   content: "\f06a";
   font-family: FontAwesome;
   font-size: 16px;
-  color: #c80000;
+  color: var(--main-color);
 
   display: block;
   position: absolute;

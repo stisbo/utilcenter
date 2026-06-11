@@ -48,13 +48,13 @@
                         $sw_boton = false;
                     }
                         if ($i == $pagina) {
-                                $pagLink .= "<button class='btn btn-sm selectpagi' style='color:white;' onclick='listar_marcas($limit,".$i.",1)'>".$i."</button>&nbsp;";
+                                $pagLink .= "<button class='btn btn-sm selectpagi' onclick='listar_marcas($limit,".$i.",1)'>".$i."</button>&nbsp;";
                         } else{
-                                $pagLink .= "<button class='btn btn-sm btn-default' style='color:white;' onclick='listar_marcas($limit,".$i.",1)'>".$i."</button>&nbsp;";
+                                $pagLink .= "<button class='btn btn-sm btn-default' onclick='listar_marcas($limit,".$i.",1)'>".$i."</button>&nbsp;";
                         }   
                 }
                 if($total_pages > $vista && $sw_boton){
-                        $pagLink .= "...<button class='btn btn-sm btn-default' style='color:white;' onclick='listar_marcas($limit,".$total_pages.",1)'>".$total_pages."</button>&nbsp;";
+                        $pagLink .= "...<button class='btn btn-sm btn-default' onclick='listar_marcas($limit,".$total_pages.",1)'>".$total_pages."</button>&nbsp;";
                 }
                 if ($pagina < $total_pages) {
                         $habilitad2 = 'active';

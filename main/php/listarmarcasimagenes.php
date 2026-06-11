@@ -33,7 +33,8 @@ if (isset($_POST['num'])) {
     <div class="marca-item__img">
         <img src="{$imagenmar}"
              alt="{$marca}"
-             title="{$marca}">
+             title="{$marca}"
+             onerror="this.onerror=null; this.src='https://webinventario.com/marca/imgmarca/sin.jpg'">
     </div>
     <div class="marca-item__info">
         <p class="marca-item__nombre">{$marca}</p>
